@@ -13,11 +13,9 @@ interface PlateFigureProps {
   /** Aspect-ratio classes of the frame; fixed so the spread never shifts. */
   frame: string;
   className?: string;
-  /** object-position for the cropped thumbnail (the viewer shows it whole). */
-  position?: string;
 }
 
-export function PlateFigure({ plate, onOpen, frame, className, position }: PlateFigureProps) {
+export function PlateFigure({ plate, onOpen, frame, className }: PlateFigureProps) {
   const { t } = useT();
   const reduce = useReducedMotion();
   const [failed, setFailed] = useState(false);
@@ -29,15 +27,18 @@ export function PlateFigure({ plate, onOpen, frame, className, position }: Plate
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-6% 0px" }}
       transition={{ duration: 0.8, ease: easeOut }}
-      className={className}
+      className={cn("relative", className)}
     >
+      {/* Offset lime keyline behind a cream print mount. */}
+      <span aria-hidden="true" className="absolute inset-0 translate-x-2 translate-y-2 rounded-[1.75rem] border border-lime-300/40 sm:translate-x-3 sm:translate-y-3" />
+      <div className="relative rounded-[1.75rem] bg-cream-50 p-2.5 shadow-[0_30px_60px_-30px_rgb(0_0_0/0.7)] sm:p-3.5">
       <button
         type="button"
         onClick={() => onOpen(plate.id)}
         aria-label={t("View {x} full screen").replace("{x}", t(plate.caption))}
         className={cn(
-          "group relative block w-full cursor-zoom-in overflow-hidden rounded-sm",
-          contain ? "bg-cream-100" : "bg-ink-800",
+          "group relative block w-full cursor-zoom-in overflow-hidden rounded-[1.25rem]",
+          contain ? "bg-gradient-to-b from-sky-50 to-lime-100" : "bg-ink-800",
           frame,
         )}
       >
@@ -55,10 +56,9 @@ export function PlateFigure({ plate, onOpen, frame, className, position }: Plate
             loading="lazy"
             decoding="async"
             onError={() => setFailed(true)}
-            style={{ objectPosition: position }}
             className={cn(
               "absolute inset-0 h-full w-full select-none transition-transform duration-[1200ms] ease-out group-hover:scale-[1.035]",
-              contain ? "object-contain p-[8%]" : "object-cover",
+              contain ? "object-contain p-[5%]" : "object-cover",
             )}
           />
         )}
@@ -70,21 +70,16 @@ export function PlateFigure({ plate, onOpen, frame, className, position }: Plate
         </span>
       </button>
 
-      <figcaption className="mt-4 flex items-baseline gap-4 border-t border-cream-50/20 pt-3">
-        <span className="font-display text-sm italic text-lime-300">{plate.number}</span>
-        <span className="min-w-0 flex-1">
-          <span className="block font-display text-lg leading-snug text-cream-50">{t(plate.caption)}</span>
-          <span className="mt-0.5 block text-[0.82rem] leading-relaxed text-cream-200/75">{t(plate.detail)}</span>
-          {plate.link ? (
-            <Link
-              to={plate.link.to}
-              className="mt-2 inline-block text-[0.82rem] font-semibold text-sky-300 underline underline-offset-4 hover:text-sky-200"
-            >
-              {t(plate.link.label)}
-            </Link>
-          ) : null}
-        </span>
+      <figcaption className="px-2 pb-2 pt-4 sm:px-3">
+        <span className="block font-display text-xl leading-snug text-ink-900">{t(plate.caption)}</span>
+        <span className="mt-1 block text-sm leading-relaxed text-ink-600">{t(plate.detail)}</span>
+        {plate.link ? (
+          <Link to={plate.link.to} className="mt-2 inline-block text-sm font-semibold text-ink-900 underline decoration-lime-500 decoration-2 underline-offset-4">
+            {t(plate.link.label)}
+          </Link>
+        ) : null}
       </figcaption>
+      </div>
     </motion.figure>
   );
 }

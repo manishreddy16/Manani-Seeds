@@ -42,11 +42,12 @@ export function ProductDetailPage() {
   if (!product) return <Navigate to="/#products" replace />;
 
   const others = products.filter((p) => p.slug !== product.slug);
-  // Grain is shown only when a genuine asset is mapped (Milestone 03 rule).
-  const showGrain = product.images.grain.real;
+  // Supporting photos appear only when a genuine asset is mapped.
+  const { field, grain } = product.images;
+  const photos = [field, grain].filter((asset) => asset.real);
 
   return (
-    <main id="main-content" tabIndex={-1} className="pt-28 pb-20 outline-none">
+    <main id="main-content" tabIndex={-1} className="pt-20 pb-20 outline-none lg:pt-28">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <nav aria-label={t("Breadcrumb")}>
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-ink-600">
@@ -74,52 +75,25 @@ export function ProductDetailPage() {
             state from the previous product lingers. */}
         <div
           key={product.slug}
-          className="mt-8 grid items-start gap-y-12 lg:mt-10 lg:grid-cols-2 lg:gap-x-12 xl:gap-x-16"
+          className="mt-5 grid items-start gap-y-8 lg:mt-10 lg:grid-cols-2 lg:gap-x-12 xl:gap-x-16"
         >
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
-            // Sticky only when the column is short (no grain panel); a taller
-            // sticky column would hide its own bottom until the grid ended.
-            className={`mx-auto w-full max-w-xl lg:max-w-none ${showGrain ? "" : "lg:sticky lg:top-28"}`}
+            className="pack-column mx-auto w-full max-w-xl lg:max-w-none"
           >
-            <div className="relative pb-20 sm:pb-24">
+            <div className="pack-stage rounded-3xl bg-gradient-to-b from-sky-50 to-lime-50 p-2 sm:p-4">
               <MediaFrame
-                asset={product.images.field}
+                asset={product.images.pack}
                 tone={product.accent}
-                className="aspect-[4/3] h-auto w-full shadow-soft"
-                showIcon={false}
+                rounded="rounded-2xl"
+                fit="contain"
+                priority
+                label={t("Pack photo to be confirmed")}
+                className="h-full w-full drop-shadow-[0_18px_24px_rgb(22_36_31/0.22)]"
               />
-              {/* The pack overhangs the field photo by the wrapper's bottom
-                  padding (pb-20 / sm:pb-24), so nothing below it is overlapped.
-                  object-contain: packaging is never cropped. */}
-              <div className="absolute bottom-0 left-1/2 z-10 h-60 w-40 -translate-x-1/2 sm:h-80 sm:w-52 lg:h-[22rem] lg:w-56">
-                <MediaFrame
-                  asset={product.images.pack}
-                  tone={product.accent}
-                  rounded="rounded-2xl"
-                  fit="contain"
-                  label={t("Pack photo to be confirmed")}
-                  className="h-full w-full drop-shadow-[0_18px_24px_rgb(22_36_31/0.22)]"
-                />
-              </div>
             </div>
-
-            {/* Grain close-up: only rendered when a genuine asset is mapped
-                (asset.real). Products without one show nothing, not a placeholder. */}
-            {showGrain && (
-              <div className="relative mt-6">
-                <MediaFrame
-                  asset={product.images.grain}
-                  tone={product.accent}
-                  className="aspect-[2/1] h-auto w-full shadow-soft"
-                />
-                <span className="absolute left-4 top-4 inline-flex items-center rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-ink-700">
-                  {t("Grain")}
-                </span>
-              </div>
-            )}
           </motion.div>
 
           <motion.div
@@ -209,6 +183,21 @@ export function ProductDetailPage() {
             )}
           </motion.div>
         </div>
+
+        {photos.length > 0 && (
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 sm:gap-6">
+            {photos.map((asset) => (
+              <div key={asset.src} className="relative">
+                <MediaFrame asset={asset} tone={product.accent} className="aspect-[3/2] h-auto w-full shadow-soft" />
+                {asset === grain && (
+                  <span className="absolute left-4 top-4 inline-flex items-center rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-ink-700">
+                    {t("Grain")}
+                  </span>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
 
         <section aria-labelledby="related-heading" className="mt-20 border-t border-ink-900/10 pt-14 sm:mt-24">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">

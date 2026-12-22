@@ -17,13 +17,7 @@
 // ---------------------------------------------------------------------------
 import { media, type MediaAsset } from "@/data/media";
 
-export type PlateId =
-  | "paddy-field"
-  | "maize-field"
-  | "farmer-portrait"
-  | "farmer-field"
-  | "paddy-grain"
-  | "seed-pack";
+export type PlateId = "farmer-field" | "farmer-portrait" | "seed-pack";
 
 export interface GalleryPlate {
   id: PlateId;
@@ -53,60 +47,30 @@ const zoomba = media.products.zoomba;
 
 const all: GalleryPlate[] = [
   {
-    id: "paddy-field",
-    asset: withAlt(zoomba.field, "A paddy field"),
-    chapter: 1,
+    id: "farmer-field",
+    asset: withAlt(media.farmers[0], "Three men examining a paddy crop"),
+    chapter: 2,
     number: "01",
-    caption: "Paddy fields",
-    detail: "Paddy cultivation.",
-    fit: "natural",
-    fallbackRatio: "4 / 3",
-  },
-  {
-    id: "maize-field",
-    asset: withAlt(media.products.agoda.field, "A maize field"),
-    chapter: 1,
-    number: "02",
-    caption: "Maize",
-    detail: "A maize field.",
+    caption: "In the paddy",
+    detail: "Examining the crop up close.",
     fit: "natural",
     fallbackRatio: "4 / 3",
   },
   {
     id: "farmer-portrait",
-    asset: withAlt(media.farmers[1], "A farmer inspecting the crop"),
+    asset: withAlt(media.farmers[1], "A man holding a ZOOMBA seed bag beside a motorbike"),
     chapter: 2,
-    number: "03",
-    caption: "In the crop",
-    detail: "A farmer inspecting the crop.",
+    number: "02",
+    caption: "With ZOOMBA",
+    detail: "A ZOOMBA seed bag, ready to travel.",
     fit: "natural",
     fallbackRatio: "27 / 34",
-  },
-  {
-    id: "farmer-field",
-    asset: withAlt(media.farmers[0], "A farmer in a paddy field"),
-    chapter: 2,
-    number: "04",
-    caption: "In the paddy",
-    detail: "A farmer in a paddy field.",
-    fit: "natural",
-    fallbackRatio: "4 / 3",
-  },
-  {
-    id: "paddy-grain",
-    asset: withAlt(zoomba.grain, "A close-up of paddy grain"),
-    chapter: 3,
-    number: "05",
-    caption: "Paddy grain",
-    detail: "A close look at the grain.",
-    fit: "natural",
-    fallbackRatio: "2 / 1",
   },
   {
     id: "seed-pack",
     asset: withAlt(zoomba.pack, "ZOOMBA seed pack"),
     chapter: 3,
-    number: "06",
+    number: "03",
     caption: "ZOOMBA",
     detail: "The ZOOMBA seed pack.",
     fit: "contain",
@@ -119,25 +83,6 @@ const all: GalleryPlate[] = [
 export const galleryPlates: GalleryPlate[] = all.filter((p) => p.asset.real);
 
 export const galleryChapters = [
-  {
-    n: 1,
-    numeral: "I",
-    id: "gallery-fields",
-    title: "The fields",
-    lead: "Paddy and maize, seen in the open field.",
-  },
-  {
-    n: 2,
-    numeral: "II",
-    id: "gallery-farmers",
-    title: "The farmers",
-    lead: "The people who sow, tend and harvest, season after season.",
-  },
-  {
-    n: 3,
-    numeral: "III",
-    id: "gallery-seed",
-    title: "The grain & the seed",
-    lead: "Down to the grain, and the pack that carries it to the farm.",
-  },
+  { n: 2, numeral: "I", title: "The farmers" },
+  { n: 3, numeral: "II", title: "The seed pack" },
 ] as const;

@@ -117,7 +117,7 @@ export const products: Product[] = [
   {
     name: "CHOTA ZOOMBA",
     slug: "chota-zoomba",
-    crop: null,
+    crop: "Paddy",
     tagline: "Part of the Manani Seeds range.",
     shortDescription:
       "CHOTA ZOOMBA is part of the Manani Seeds product range.",

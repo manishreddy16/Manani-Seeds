@@ -1,37 +1,19 @@
 import { useT } from "@/i18n";
 import { motion } from "framer-motion";
-import { useRef, useState } from "react";
 import { products } from "@/data/products";
 import { ProductCard } from "@/components/product/ProductCard";
 import { reveal } from "@/lib/motion";
 
+const categories = [
+  { crop: "Paddy", title: "Paddy Seeds" },
+  { crop: "Maize", title: "Maize Seeds" },
+] as const;
+
 export function Products() {
   const { t } = useT();
-  const carouselRef = useRef<HTMLDivElement>(null);
-  const [activeProduct, setActiveProduct] = useState(0);
-
-  const handleCarouselScroll = () => {
-    const carousel = carouselRef.current;
-    if (!carousel || carousel.children.length === 0) return;
-
-    const firstCard = carousel.children[0] as HTMLElement;
-    const cardStep = firstCard.offsetWidth + 16;
-    // At the end of the rail the last card cannot reach the left edge.
-    const atEnd = carousel.scrollLeft >= carousel.scrollWidth - carousel.clientWidth - 2;
-    setActiveProduct(atEnd ? products.length - 1 : Math.round(carousel.scrollLeft / cardStep));
-  };
-
-  const scrollToProduct = (index: number) => {
-    const carousel = carouselRef.current;
-    const card = carousel?.children[index] as HTMLElement | undefined;
-    if (!carousel || !card) return;
-
-    carousel.scrollTo({ left: card.offsetLeft, behavior: "smooth" });
-  };
-
   return (
     <section id="products" className="section-y relative bg-gradient-to-b from-transparent via-sky-50/40 to-transparent">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           {...reveal()}
           className="mx-auto mb-10 max-w-2xl text-center sm:mb-14"
@@ -47,44 +29,26 @@ export function Products() {
           </p>
         </motion.div>
 
-        <div
-          ref={carouselRef}
-          onScroll={handleCarouselScroll}
-          className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-6 pb-4 sm:hidden"
-          aria-label={t("Product carousel")}
-        >
-          {products.map((product, i) => (
-            <div key={product.slug} className="w-[84vw] max-w-[22rem] shrink-0 snap-start">
-              <ProductCard product={product} index={i} />
-            </div>
-          ))}
-        </div>
+        <div className="space-y-12 sm:space-y-16">
+          {categories.map(({ crop, title }) => (
+            <div key={crop} role="group" aria-labelledby={`products-${crop}`}>
+              <div className="mb-5 flex items-center gap-4 sm:mb-8">
+                <h3 id={`products-${crop}`} className="text-2xl font-semibold text-ink-900 sm:text-3xl">
+                  {t(title)}
+                </h3>
+                <span aria-hidden="true" className="h-0.5 flex-1 rounded-full bg-gradient-to-r from-sky-500/60 via-lime-400/60 to-transparent" />
+              </div>
 
-        <div className="mt-1 flex justify-center gap-1.5 sm:hidden" aria-label={t("Product carousel pagination")}>
-          {products.map((product, index) => (
-            <button
-              key={product.slug}
-              type="button"
-              aria-label={t("Go to {x}").replace("{x}", product.name)}
-              aria-current={activeProduct === index ? "true" : undefined}
-              onClick={() => scrollToProduct(index)}
-              className={`h-1.5 rounded-full transition-all ${
-                activeProduct === index
-                  ? "w-5 bg-ink-900"
-                  : "w-1.5 bg-ink-900/20"
-              }`}
-            />
-          ))}
-        </div>
-
-        {/* Six products: 3 rows of 2 on tablets, 2 rows of 3 on desktop. */}
-        <div className="hidden auto-rows-fr gap-6 sm:grid sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-          {products.map((product, i) => (
-            <div
-              key={product.slug}
-              className="flex"
-            >
-              <ProductCard product={product} index={i} />
+              {/* Two per row on phones and tablets, three on desktop. */}
+              <div className="grid auto-rows-fr grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3 lg:gap-8">
+                {products
+                  .filter((product) => product.crop === crop)
+                  .map((product, i) => (
+                    <div key={product.slug} className="min-w-0">
+                      <ProductCard product={product} index={i} />
+                    </div>
+                  ))}
+              </div>
             </div>
           ))}
         </div>

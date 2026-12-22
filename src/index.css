@@ -360,7 +360,7 @@
 
   .hero-content {
     /* Equals the former margin-top 4.5rem + translate-y-12 (3rem) on phones. */
-    margin-top: 7.5rem;
+    margin-top: 5.25rem;
   }
 
   .hero-eyebrow {
@@ -370,30 +370,22 @@
     letter-spacing: 0.12em;
   }
 
+  /* Farmer photo: edge to edge, sized to the screen and never below 20rem,
+     so short phones scroll to it instead of losing it. */
   .mobile-hero-sticker {
     display: block;
-    width: min(86vw, 22rem);
-    margin: 1.25rem auto 0;
+    width: 100vw;
+    margin: 0.75rem 0 0 calc(50% - 50vw);
   }
 
   .mobile-hero-sticker img {
     display: block;
     width: 100%;
     height: auto;
-    /* Keep the sticker clear of the floating marquee bar (56px + 6px offset)
-       inside the first screen; never taller than the original 24rem. */
-    max-height: clamp(8rem, calc(100svh - 38rem), 24rem);
+    max-height: clamp(20rem, calc(100svh - 29rem), 36rem);
     object-fit: contain;
     object-position: center bottom;
     filter: drop-shadow(0 1rem 1.2rem rgb(22 36 31 / 0.12));
-  }
-
-  /* Short phones (e.g. 360x640, 375x667): no room for the sticker above the
-     floating marquee bar, so the decorative image is dropped. */
-  @media (max-height: 700px) {
-    .mobile-hero-sticker {
-      display: none;
-    }
   }
 
   .hero-grid {
@@ -563,4 +555,21 @@ html:lang(te) .hero-eyebrow {
 html:lang(te) #contact-title {
   font-size: clamp(1.6rem, 2.6vw, 2.5rem);
   overflow-wrap: anywhere;
+}
+
+/* Product page pack: a fixed-height stage (no layout jumps), pack never cropped.
+   Sticky only on wide screens that are also tall enough to hold it. */
+.pack-stage {
+  height: min(70svh, 28rem);
+}
+@media (min-width: 1024px) {
+  .pack-stage {
+    height: min(calc(100svh - 7.5rem), 36rem);
+  }
+}
+@media (min-width: 1024px) and (min-height: 560px) {
+  .pack-column {
+    position: sticky;
+    top: 6rem;
+  }
 }

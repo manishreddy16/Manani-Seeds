@@ -215,13 +215,15 @@ export function TubelightNavbar() {
     <header
       className={cn(
         "fixed top-0 inset-x-0 z-50 transition-all duration-300",
+        // Desktop only: an inset, floating container.
+        "lg:top-2 lg:inset-x-6 lg:mx-auto lg:max-w-7xl lg:rounded-3xl lg:border lg:border-ink-900/[0.07] lg:bg-white/90 lg:shadow-soft xl:inset-x-10",
         scrolled
           ? "border-b border-white/30 bg-white/80 shadow-[0_18px_40px_-24px_rgba(22,36,31,0.25)] backdrop-blur-xl"
           : "bg-white/55 backdrop-blur-lg"
       )}
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative mt-2 flex items-center justify-between gap-3 md:mt-3 md:gap-4">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-3 lg:py-1 xl:px-4">
+        <div className="relative mt-2 flex items-center justify-between gap-3 md:mt-3 md:gap-4 lg:mt-0">
           <Link
             to="/#home"
             className="flex shrink-0 items-center gap-2 px-1 md:gap-3"
