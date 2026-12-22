@@ -10,12 +10,13 @@ import { media } from "./media";
 // replace them only once confirmed by the business.
 // ---------------------------------------------------------------------------
 
-export type ProductStatus = "available" | "coming-soon";
-
 export interface Product {
   name: string;
   slug: string;
-  crop: string;
+  /** null = not yet confirmed by the business. */
+  crop: string | null;
+  /** Shown beside the name, e.g. "Maize Seeds". */
+  subtitle?: string;
   tagline: string;
   shortDescription: string;
   description: string;
@@ -23,7 +24,8 @@ export interface Product {
   duration: string;
   yieldInfo: string;
   suitableConditions: string;
-  teluguContent: {
+  /** Omitted until approved Telugu copy exists. */
+  teluguContent?: {
     heading: string;
     body: string;
   };
@@ -32,10 +34,10 @@ export interface Product {
     field: (typeof media.products)["zoomba"]["field"];
     grain: (typeof media.products)["zoomba"]["grain"];
   };
-  status: ProductStatus;
   accent: "sky" | "lime" | "leaf" | "earth";
 }
 
+// Official lineup. Array order is the display order everywhere.
 export const products: Product[] = [
   {
     name: "ZOOMBA",
@@ -56,11 +58,10 @@ export const products: Product[] = [
     yieldInfo: "Placeholder — to be confirmed",
     suitableConditions: "Placeholder — to be confirmed",
     teluguContent: {
-      heading: "నమ్మకమైన దిగుబడి కోసం జూంబా",
-      body: "రైతుల అనుభవం ఆధారంగా రూపొందించిన జూంబా వరి రకం స్థిరమైన పనితీరు కోసం రూపొందించబడింది.",
+      heading: "నమ్మకమైన దిగుబడి కోసం ZOOMBA",
+      body: "రైతుల అనుభవం ఆధారంగా రూపొందించిన ZOOMBA వరి రకం స్థిరమైన పనితీరు కోసం రూపొందించబడింది.",
     },
     images: media.products.zoomba,
-    status: "available",
     accent: "sky",
   },
   {
@@ -82,11 +83,51 @@ export const products: Product[] = [
     yieldInfo: "Placeholder — to be confirmed",
     suitableConditions: "Placeholder — to be confirmed",
     teluguContent: {
-      heading: "మనని 666 – రైతుల నమ్మకం",
-      body: "మనని 666 అనేక ప్రాంతాలలో రైతుల విశ్వాసాన్ని పొందిన వరి రకం.",
+      heading: "MANANI 666 – రైతుల నమ్మకం",
+      body: "MANANI 666 అనేక ప్రాంతాలలో రైతుల విశ్వాసాన్ని పొందిన వరి రకం.",
     },
     images: media.products["manani-666"],
-    status: "available",
+    accent: "leaf",
+  },
+  {
+    name: "RUDRAKSHA",
+    slug: "rudraksha",
+    crop: "Paddy",
+    tagline: "A name that carries strength and trust.",
+    shortDescription:
+      "A distinctively named variety in the Manani Seeds paddy lineup.",
+    description:
+      "RUDRAKSHA is part of Manani Seeds' current paddy lineup, offered to farmers as another dependable choice within the company's range of quality-checked seed varieties.",
+    features: [
+      "Part of Manani's quality-checked paddy range",
+      "Offered as a dependable seasonal choice",
+      "Developed with farmer feedback in mind",
+      "Backed by the Manani Seeds name",
+    ],
+    duration: "Placeholder — to be confirmed",
+    yieldInfo: "Placeholder — to be confirmed",
+    suitableConditions: "Placeholder — to be confirmed",
+    teluguContent: {
+      heading: "RUDRAKSHA – బలానికి మారుపేరు",
+      body: "RUDRAKSHA MANANI SEEDS శ్రేణిలో మరో నమ్మకమైన ఎంపిక.",
+    },
+    images: media.products.rudraksha,
+    accent: "sky",
+  },
+  {
+    name: "CHOTA ZOOMBA",
+    slug: "chota-zoomba",
+    crop: null,
+    tagline: "Part of the Manani Seeds range.",
+    shortDescription:
+      "CHOTA ZOOMBA is part of the Manani Seeds product range.",
+    description:
+      "CHOTA ZOOMBA is part of the Manani Seeds product range. Contact us on WhatsApp for current details.",
+    features: [],
+    duration: "Placeholder — to be confirmed",
+    yieldInfo: "Placeholder — to be confirmed",
+    suitableConditions: "Placeholder — to be confirmed",
+    images: media.products["chota-zoomba"],
     accent: "leaf",
   },
   {
@@ -108,66 +149,42 @@ export const products: Product[] = [
     yieldInfo: "Placeholder — to be confirmed",
     suitableConditions: "Placeholder — to be confirmed",
     teluguContent: {
-      heading: "భూమి – మట్టికి తగిన విత్తనం",
-      body: "భూమి పేరుకు తగినట్టుగా, ఈ రకం మట్టిని దృష్టిలో ఉంచుకుని రూపొందించబడింది.",
+      heading: "BHOOMI – మట్టికి తగిన విత్తనం",
+      body: "BHOOMI పేరుకు తగినట్టుగా, ఈ రకం మట్టిని దృష్టిలో ఉంచుకుని రూపొందించబడింది.",
     },
     images: media.products.bhoomi,
-    status: "available",
     accent: "earth",
   },
   {
-    name: "RUDHRAKSHA",
-    slug: "rudhraksha",
-    crop: "Paddy",
-    tagline: "A name that carries strength and trust.",
+    name: "AGODA",
+    slug: "agoda",
+    crop: "Maize",
+    subtitle: "Maize Seeds",
+    tagline: "Maize seeds from Manani Seeds.",
     shortDescription:
-      "A distinctively named variety in the Manani Seeds paddy lineup.",
+      "AGODA is Manani Seeds' maize seed product.",
     description:
-      "RUDHRAKSHA rounds out Manani Seeds' current paddy lineup, offered to farmers as another dependable choice within the company's range of quality-checked seed varieties.",
-    features: [
-      "Part of Manani's quality-checked paddy range",
-      "Offered as a dependable seasonal choice",
-      "Developed with farmer feedback in mind",
-      "Backed by the Manani Seeds name",
-    ],
+      "AGODA is Manani Seeds' maize seed product. Contact us on WhatsApp for current details.",
+    features: [],
     duration: "Placeholder — to be confirmed",
     yieldInfo: "Placeholder — to be confirmed",
     suitableConditions: "Placeholder — to be confirmed",
-    teluguContent: {
-      heading: "రుద్రాక్ష – బలానికి మారుపేరు",
-      body: "రుద్రాక్ష మనని విత్తనాల శ్రేణిలో మరో నమ్మకమైన ఎంపిక.",
-    },
-    images: media.products.rudhraksha,
-    status: "available",
-    accent: "sky",
-  },
-  {
-    name: "MAIZE",
-    slug: "maize",
-    crop: "Maize",
-    tagline: "The next Manani Seeds variety is on its way.",
-    shortDescription:
-      "Manani Seeds' upcoming maize variety — currently in development.",
-    description:
-      "Manani Seeds is preparing to expand beyond paddy with a dedicated maize variety. Details will be announced as the product nears release — stay in touch via WhatsApp to be notified first.",
-    features: [
-      "In active development",
-      "Expanding the Manani Seeds portfolio beyond paddy",
-      "Full specifications to be announced at launch",
-      "Enquire on WhatsApp for early updates",
-    ],
-    duration: "To be announced",
-    yieldInfo: "To be announced",
-    suitableConditions: "To be announced",
-    teluguContent: {
-      heading: "మొక్కజొన్న – త్వరలో అందుబాటులోకి",
-      body: "మనని విత్తనాల తదుపరి రకం మొక్కజొన్న త్వరలో రైతులకు అందుబాటులోకి రానుంది.",
-    },
-    images: media.products.maize,
-    status: "coming-soon",
+    images: media.products["agoda"],
     accent: "lime",
   },
 ];
 
 export const getProductBySlug = (slug: string) =>
   products.find((p) => p.slug === slug);
+
+/** Old addresses that must keep working. */
+export const legacySlugs: Record<string, string> = {
+  rudhraksha: "rudraksha",
+  maize: "agoda",
+};
+
+export const productFullName = (p: Product) =>
+  p.subtitle ? `${p.name} – ${p.subtitle}` : p.name;
+
+export const productCropLabel = (p: Product) =>
+  p.subtitle ?? p.crop ?? "Crop to be confirmed";

@@ -3,13 +3,24 @@
 // Update phone numbers, stats and copy here — components never hardcode them.
 // ---------------------------------------------------------------------------
 
+// Public site address. The company's real domain is NOT known to this codebase,
+// so there is deliberately no default. Set VITE_SITE_URL at build time (for
+// example in a `.env.production` file, see `.env.example`) once the real domain
+// exists. While it is empty, canonical links, og:url, og:image, sitemap.xml and
+// the Sitemap line in robots.txt are all left out instead of pointing at a
+// made-up address.
+const configuredUrl = String(import.meta.env?.VITE_SITE_URL ?? "").trim();
+export const siteUrl = /^https?:\/\/[^\s/]+/i.test(configuredUrl)
+  ? configuredUrl.replace(/\/+$/, "")
+  : "";
+
 export const siteConfig = {
   name: "Manani Seeds",
   tagline: "Seeds with a New Skill",
   teluguTagline: "కొత్త నైపుణ్యంతో కూడిన విత్తనాలు",
   description:
     "Manani Seeds develops and delivers high-performing agricultural seeds for Indian farmers — bred for resilience, yield and trust.",
-  url: "https://mananiseeds.example.com",
+  url: siteUrl,
 
   // Update this single number to change every WhatsApp CTA on the site.
   whatsapp: {
@@ -24,12 +35,6 @@ export const siteConfig = {
   },
 
   email: "mananiseeds@gmail.com",
-  address: "Manani Seeds headquarters, Medchal, Hyderabad, Telangana",
-  socialLinks: {
-    youtube: "https://youtube.com/@mananiseeds",
-    facebook: "https://facebook.com/mananiseeds",
-    instagram: "https://instagram.com/mananiseeds",
-  },
 };
 
 export const navLinks = [
@@ -116,36 +121,3 @@ export const aboutContent = {
     "Our vision is simple. Better seeds, grown with care, should lead to better harvests and a better future for the families who depend on the land.",
   ],
 };
-
-export const storySteps = [
-  {
-    title: "Seed",
-    telugu: "విత్తనం",
-    description: "Every harvest begins with a single, carefully chosen seed.",
-  },
-  {
-    title: "Soil",
-    telugu: "మట్టి",
-    description: "Rooted in the land that has fed generations of farmers.",
-  },
-  {
-    title: "Crop",
-    telugu: "పంట",
-    description: "Nurtured through every season into a thriving crop.",
-  },
-  {
-    title: "Farmer",
-    telugu: "రైతు",
-    description: "Grown alongside the farmers who trust it with their land.",
-  },
-  {
-    title: "Harvest",
-    telugu: "పంట కోత",
-    description: "A season of effort, realised in a bountiful harvest.",
-  },
-  {
-    title: "Future",
-    telugu: "భవిష్యత్తు",
-    description: "One harvest at a time, building a stronger farming future.",
-  },
-] as const;

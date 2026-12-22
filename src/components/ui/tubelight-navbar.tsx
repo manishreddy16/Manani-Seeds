@@ -1,21 +1,40 @@
+import { LanguageSwitcher } from "./LanguageSwitcher";
+import { useT } from "@/i18n";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
-import { navLinks } from "@/data/site";
+import { navLinks, siteConfig } from "@/data/site";
 import { media } from "@/data/media";
 import { MediaFrame } from "./MediaFrame";
 import { cn } from "@/lib/cn";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { whatsappLink } from "@/lib/whatsapp";
 
+const sectionHashes = navLinks.map((link) => `#${link.href.split("#")[1] ?? "home"}`);
+
+// "#gallery" -> "#gallery"; anything that is not a nav section -> "#home".
+function navHashFromLocation(hash: string) {
+  return sectionHashes.includes(hash) ? hash : "#home";
+}
+
 export function TubelightNavbar() {
+  const { t } = useT();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeHash, setActiveHash] = useState("#home");
   const location = useLocation();
+  const [activeHash, setActiveHash] = useState(() => navHashFromLocation(location.hash));
+  const [seenKey, setSeenKey] = useState(location.key);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const onHome = location.pathname === "/";
+
+  // Show the chosen section in the very same render as the navigation, instead
+  // of one frame later from an effect (which flashed the previous item).
+  if (seenKey !== location.key) {
+    setSeenKey(location.key);
+    if (onHome && sectionHashes.includes(location.hash)) setActiveHash(location.hash);
+  }
 
   // Locked while a click-triggered smooth scroll is in flight,
   // so the scroll-spy doesn't flicker through intermediate sections.
@@ -66,89 +85,130 @@ export function TubelightNavbar() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sectionIds.join(",")]);
 
-  useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 40);
+  // Releases the lock (and its timers) immediately.
+  const releaseLock = useCallback(() => {
+    lockRef.current = false;
+    window.clearTimeout(settleTimerRef.current ?? undefined);
+    window.clearTimeout(safetyTimerRef.current ?? undefined);
+  }, []);
 
-      if (onHome) {
+  // While the page is smooth-scrolling to a chosen section, the highlight stays
+  // on that section instead of flickering through every section on the way.
+  // Used for clicks, direct links (/#gallery), back/forward and arrivals from
+  // product pages alike, because all of them change the location hash.
+  //
+  // "Arrived" is judged by where the target section actually is (or the page
+  // bottom for the last sections), not by the scroll pausing: a busy device can
+  // stall a smooth scroll halfway, and that must not hand the highlight back
+  // to a section in the middle.
+  const holdLockUntilSettled = useCallback(
+    (hash: string) => {
+      releaseLock();
+      lockRef.current = true;
+
+      const target = document.getElementById(hash.slice(1));
+      const restTop = target
+        ? parseFloat(getComputedStyle(target).scrollMarginTop) || 0
+        : 0;
+
+      const hasArrived = () => {
+        const doc = document.documentElement;
+        const atBottom =
+          window.innerHeight + window.scrollY >= doc.scrollHeight - 4;
+        if (atBottom) return true;
+        if (!target) return false;
+        return Math.abs(target.getBoundingClientRect().top - restTop) < 6;
+      };
+
+      const check = () => {
+        if (hasArrived()) {
+          // Give the last few pixels of the glide a moment, then hand over.
+          settleTimerRef.current = window.setTimeout(() => {
+            lockRef.current = false;
+            updateActiveFromScroll();
+          }, 120);
+          return;
+        }
+        settleTimerRef.current = window.setTimeout(check, 60);
+      };
+
+      settleTimerRef.current = window.setTimeout(check, 60);
+
+      // Hard fallback if the section can never reach its resting place.
+      safetyTimerRef.current = window.setTimeout(() => {
+        lockRef.current = false;
         updateActiveFromScroll();
+      }, 2500);
+    },
+    [releaseLock, updateActiveFromScroll]
+  );
+
+  useEffect(() => {
+    let frame = 0;
+
+    const run = () => {
+      frame = 0;
+      setScrolled(window.scrollY > 40);
+      if (onHome) updateActiveFromScroll();
+    };
+    // At most one update per animation frame.
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(run);
+    };
+    // If the visitor scrolls by hand, stop holding the highlight.
+    const onUserScroll = () => {
+      if (lockRef.current) {
+        releaseLock();
+        onScroll();
       }
     };
 
-    onScroll();
+    run();
 
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+    window.addEventListener("wheel", onUserScroll, { passive: true });
+    window.addEventListener("touchstart", onUserScroll, { passive: true });
 
     return () => {
+      window.cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      window.removeEventListener("wheel", onUserScroll);
+      window.removeEventListener("touchstart", onUserScroll);
     };
-  }, [onHome, updateActiveFromScroll]);
+  }, [onHome, updateActiveFromScroll, releaseLock]);
 
-  useEffect(() => {
-    if (onHome) {
-      updateActiveFromScroll();
-    }
-  }, [onHome, updateActiveFromScroll]);
-
+  // Navigating to a section (click, address bar, back/forward, from a product
+  // page): highlight it straight away and hold it while the page scrolls there.
   useEffect(() => {
     if (!onHome || !location.hash) return;
+    if (!sectionIds.includes(location.hash.slice(1))) return;
 
-    const matched = navLinks.some(
-      (link) => getHashFromHref(link.href) === location.hash
-    );
+    setActiveHash(location.hash);
+    holdLockUntilSettled(location.hash);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.key, location.hash, onHome, holdLockUntilSettled]);
 
-    if (matched) {
-      setActiveHash(location.hash);
-    }
-  }, [location.hash, onHome]);
-
+  // Escape closes the mobile menu and hands focus back to its button.
   useEffect(() => {
-    return () => {
-      window.clearTimeout(settleTimerRef.current ?? undefined);
-      window.clearTimeout(safetyTimerRef.current ?? undefined);
+    if (!mobileOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setMobileOpen(false);
+      menuButtonRef.current?.focus();
     };
-  }, []);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileOpen]);
 
-  const setActiveFromClick = (href: string) => {
+  useEffect(() => releaseLock, [releaseLock]);
+
+  const isLinkActive = (href: string) => {
     const hash = getHashFromHref(href);
-
-    setActiveHash(hash);
-    setMobileOpen(false);
-
-    // Ignore scroll-spy updates until the programmatic smooth-scroll settles.
-    lockRef.current = true;
-
-    window.clearTimeout(settleTimerRef.current ?? undefined);
-    window.clearTimeout(safetyTimerRef.current ?? undefined);
-
-    let lastY = window.scrollY;
-    let settledTicks = 0;
-
-    const checkSettled = () => {
-      const y = window.scrollY;
-
-      settledTicks =
-        Math.abs(y - lastY) < 1 ? settledTicks + 1 : 0;
-
-      lastY = y;
-
-      if (settledTicks > 3) {
-        lockRef.current = false;
-        updateActiveFromScroll();
-        return;
-      }
-
-      settleTimerRef.current = window.setTimeout(checkSettled, 60);
-    };
-
-    settleTimerRef.current = window.setTimeout(checkSettled, 60);
-
-    // Hard fallback in case the scroll never cleanly "settles".
-    safetyTimerRef.current = window.setTimeout(() => {
-      lockRef.current = false;
-    }, 1500);
+    if (onHome) return activeHash === hash;
+    // On a product page the Products entry stays highlighted.
+    return location.pathname.startsWith("/products/") && hash === "#products";
   };
 
   return (
@@ -161,16 +221,17 @@ export function TubelightNavbar() {
       )}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative mt-2 flex items-center justify-between gap-3 md:mt-3 md:gap-4 md:justify-center">
+        <div className="relative mt-2 flex items-center justify-between gap-3 md:mt-3 md:gap-4">
           <Link
             to="/#home"
-            className="flex shrink-0 items-center gap-2 px-1 md:absolute md:left-1 md:gap-3"
+            className="flex shrink-0 items-center gap-2 px-1 md:gap-3"
           >
             <MediaFrame
               asset={media.logo}
               tone="sky"
               rounded="rounded-none"
               fit="contain"
+              priority
               className="h-11 w-11 md:h-14 md:w-14"
             />
 
@@ -182,66 +243,71 @@ export function TubelightNavbar() {
 
           <div
             className={cn(
-              "flex h-14 items-center justify-end transition-all duration-500 md:h-16 md:rounded-full md:px-4",
-              scrolled || !onHome
-                ? "md:border md:border-white/30 md:bg-white/80 md:shadow-[0_18px_40px_-24px_rgba(22,36,31,0.18)] md:backdrop-blur-xl"
-                : "md:border md:border-white/50 md:bg-white/65 md:shadow-soft md:backdrop-blur-md"
+              "flex h-14 items-center justify-end gap-2 transition-all duration-500 md:h-16 lg:gap-0 lg:rounded-full lg:px-4",
+              // A softly tinted track (not another white layer on the white bar),
+              // so the white active pill has something to stand out against.
+              "lg:bg-ink-900/[0.045] lg:ring-1 lg:ring-inset lg:ring-ink-900/[0.06]"
             )}
           >
-            <nav className="hidden items-center gap-1 relative md:flex">
+            <nav className="relative hidden items-center gap-1 lg:flex">
               {navLinks.map((link) => {
-                const targetHash = getHashFromHref(link.href);
-                const isActive =
-                  onHome && activeHash === targetHash;
+                const isActive = isLinkActive(link.href);
 
                 return (
                   <Link
                     key={link.href}
                     to={link.href}
-                    onClick={() => setActiveFromClick(link.href)}
+                    aria-current={isActive ? "true" : undefined}
                     className={cn(
-                      "relative inline-flex items-center rounded-full px-[1.1rem] py-[0.6rem] text-sm font-medium transition-all duration-300",
+                      "relative inline-flex items-center rounded-full px-3 py-[0.6rem] text-sm font-medium transition-colors duration-200 xl:whitespace-nowrap xl:px-[1.1rem]",
                       isActive
-                        ? "border border-[#e9e3d9] bg-[rgba(225,220,210,0.75)] text-ink-900 shadow-[0_12px_28px_-16px_rgba(22,36,31,0.4)] backdrop-blur-sm"
-                        : "text-ink-700 hover:text-ink-950"
+                        ? "text-sky-700"
+                        : "text-ink-700 hover:bg-ink-900/[0.04] hover:text-ink-950"
                     )}
                   >
+                    {/* One shared pill that glides to whichever link is active. */}
                     {isActive && (
                       <motion.span
-                        layoutId="tubelight"
-                        className="absolute inset-0 -z-10 rounded-full border border-[#efe8df] bg-[rgba(225,220,210,0.75)] shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]"
+                        layoutId="nav-active-pill"
+                        aria-hidden="true"
+                        className="absolute inset-0 rounded-full bg-white shadow-[0_1px_2px_rgba(22,36,31,0.08),0_6px_14px_-6px_rgba(22,36,31,0.22)] ring-1 ring-ink-900/[0.05]"
                         transition={{
                           type: "spring",
-                          stiffness: 420,
-                          damping: 32,
+                          stiffness: 380,
+                          damping: 36,
+                          mass: 0.9,
                         }}
                       />
                     )}
 
-                    <span className="relative z-10">
-                      {link.label}
-                    </span>
+                    <span className="relative z-10">{t(link.label)}</span>
                   </Link>
                 );
               })}
             </nav>
 
-            <div className="hidden md:block">
+            <LanguageSwitcher className="hidden md:ml-2 md:inline-flex" />
+
+            <div className="hidden md:ml-2 md:block">
               <a
-                href={whatsappLink()}
+                href={whatsappLink(t(siteConfig.whatsapp.defaultMessage))}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-[#25D366]/60 bg-[#25D366] px-4 py-3 text-sm font-semibold text-white shadow-[0_12px_28px_-14px_rgba(37,211,102,0.9)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_30px_-14px_rgba(37,211,102,1)]"
+                className="inline-flex items-center gap-2 rounded-full border border-[#25D366]/60 bg-[#25D366] px-4 py-3 text-sm font-semibold text-ink-900 shadow-[0_12px_28px_-14px_rgba(37,211,102,0.9)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_30px_-14px_rgba(37,211,102,1)]"
               >
-                <WhatsAppIcon size={18} className="text-white" />
-                WhatsApp
+                <WhatsAppIcon size={18} className="text-ink-900" />
+                <span className="lg:sr-only xl:not-sr-only">WhatsApp</span>
               </a>
             </div>
 
             <button
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              ref={menuButtonRef}
+              type="button"
+              aria-label={t(mobileOpen ? "Close menu" : "Open menu")}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-nav"
               onClick={() => setMobileOpen((v) => !v)}
-              className="md:hidden inline-flex items-center justify-center h-10 w-10 text-ink-900 transition-colors"
+              className="lg:hidden inline-flex items-center justify-center h-10 w-10 text-ink-900 transition-colors"
             >
               {mobileOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
@@ -251,40 +317,41 @@ export function TubelightNavbar() {
 
       {mobileOpen && (
         <motion.div
+          id="mobile-nav"
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="md:hidden mx-4 mt-2 rounded-3xl border border-white/30 bg-white/80 backdrop-blur-xl shadow-soft overflow-hidden"
+          className="lg:hidden mx-4 mt-2 rounded-3xl border border-white/30 bg-white/80 backdrop-blur-xl shadow-soft overflow-hidden"
         >
           <nav className="flex flex-col p-2">
+            <LanguageSwitcher className="mx-2 mb-1 inline-flex self-start md:hidden" />
             {navLinks.map((link) => {
-              const targetHash = getHashFromHref(link.href);
-              const isActive =
-                onHome && activeHash === targetHash;
+              const isActive = isLinkActive(link.href);
 
               return (
                 <Link
                   key={link.href}
                   to={link.href}
-                  onClick={() => setActiveFromClick(link.href)}
+                  onClick={() => setMobileOpen(false)}
+                  aria-current={isActive ? "true" : undefined}
                   className={cn(
-                    "px-4 py-3 rounded-2xl text-ink-800 font-medium transition-colors",
+                    "rounded-2xl px-4 py-3 font-medium transition-colors duration-200",
                     isActive
-                      ? "border border-[#e9e3d9] bg-[rgba(225,220,210,0.75)] text-ink-900 shadow-[0_12px_30px_-18px_rgba(22,36,31,0.38)]"
-                      : "hover:bg-white/40"
+                      ? "bg-sky-500/10 text-sky-800"
+                      : "text-ink-800 hover:bg-ink-900/[0.04]"
                   )}
                 >
-                  {link.label}
+                  {t(link.label)}
                 </Link>
               );
             })}
 
             <a
-              href={whatsappLink()}
+              href={whatsappLink(t(siteConfig.whatsapp.defaultMessage))}
               target="_blank"
               rel="noreferrer"
-              className="mx-2 mt-1 mb-1 inline-flex items-center justify-center gap-2 rounded-full border border-[#25D366]/60 bg-[#25D366] px-4 py-3 font-semibold text-white shadow-[0_12px_26px_-14px_rgba(37,211,102,0.9)]"
+              className="mx-2 mt-1 mb-1 inline-flex items-center justify-center gap-2 rounded-full border border-[#25D366]/60 md:hidden bg-[#25D366] px-4 py-3 font-semibold text-ink-900 shadow-[0_12px_26px_-14px_rgba(37,211,102,0.9)]"
             >
-              <WhatsAppIcon size={18} className="text-white" />
+              <WhatsAppIcon size={18} className="text-ink-900" />
               WhatsApp
             </a>
           </nav>

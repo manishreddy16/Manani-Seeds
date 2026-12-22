@@ -54,6 +54,7 @@ interface ImageCorridorProps {
 }
 
 export function ImageCorridor({ assets = media.hero.corridor }: ImageCorridorProps) {
+  const rootRef = useRef<HTMLDivElement>(null);
   const panelRefs = useRef<Array<HTMLDivElement | null>>([]);
 
   useEffect(() => {
@@ -62,6 +63,8 @@ export function ImageCorridor({ assets = media.hero.corridor }: ImageCorridorPro
     ).matches;
     let frame = 0;
     let startedAt = 0;
+    let running = !prefersReducedMotion;
+    let visible = true;
 
     const render = (timestamp: number) => {
       if (!startedAt) startedAt = timestamp;
@@ -77,15 +80,39 @@ export function ImageCorridor({ assets = media.hero.corridor }: ImageCorridorPro
         setPanelPosition(panel, direction, depth);
       });
 
-      if (!prefersReducedMotion) frame = requestAnimationFrame(render);
+      if (running) frame = requestAnimationFrame(render);
     };
 
+    // Only animate while the hero is on screen and the tab is visible.
+    const sync = () => {
+      const shouldRun = !prefersReducedMotion && visible && !document.hidden;
+      if (shouldRun && !running) {
+        running = true;
+        frame = requestAnimationFrame(render);
+      } else if (!shouldRun && running) {
+        running = false;
+        cancelAnimationFrame(frame);
+      }
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    if (rootRef.current) observer.observe(rootRef.current);
+    document.addEventListener("visibilitychange", sync);
+
     frame = requestAnimationFrame(render);
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      running = false;
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+    };
   }, []);
 
   return (
-    <div className="image-corridor" aria-hidden="true">
+    <div ref={rootRef} className="image-corridor" aria-hidden="true">
       <div className="image-corridor__wash" />
       <div className="image-corridor__track">
         {[-1, 1].flatMap((direction) =>

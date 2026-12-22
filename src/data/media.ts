@@ -37,9 +37,6 @@ export const media = {
   logo: asset("/media/logo/manani-seeds-logo.png", "Manani Seeds logo"),
 
   hero: {
-    field: placeholder("/media/ai/hero-paddy-field.jpg", "Sunlit paddy field at dawn"),
-    farmer: placeholder("/media/ai/hero-farmer.jpg", "Farmer walking through a field"),
-    seed: placeholder("/media/ai/hero-seed-closeup.jpg", "Close-up of a single seed"),
     corridor: [
       asset("/media/hero/corridor/corridor-1.jpg", "Paddy field in morning light"),
       asset("/media/hero/corridor/corridor-2.jpg", "Farmer working in a paddy field"),
@@ -53,38 +50,7 @@ export const media = {
   farmers: [
     jpegAsset("farmer-1", "Farmer in a paddy field"),
     jpegAsset("farmer-2", "Farmer inspecting crop"),
-    placeholder("/media/ai/farmer-holding-grain.jpg", "Farmer holding grain"),
-    placeholder("/media/ai/farmer-at-sunrise.jpg", "Farmer at sunrise"),
   ],
-
-  fields: [
-    placeholder("/media/ai/field-green-paddy.jpg", "Green paddy field"),
-    placeholder("/media/ai/field-golden-hour.jpg", "Field at golden hour"),
-    placeholder("/media/ai/field-aerial-farmland.jpg", "Aerial view of farmland"),
-    placeholder("/media/ai/field-rows-of-crops.jpg", "Rows of crops"),
-  ],
-
-  crops: {
-    paddy: placeholder("/media/ai/crop-paddy-closeup.jpg", "Paddy crop close-up"),
-    maize: placeholder("/media/ai/crop-maize-closeup.jpg", "Maize crop close-up"),
-    cotton: placeholder("/media/ai/crop-cotton-closeup.jpg", "Cotton crop close-up"),
-  },
-
-  gallery: [
-    asset("/media/hero/corridor/corridor-1.jpg", "Paddy field in morning light"),
-    asset("/media/hero/corridor/corridor-2.jpg", "Farmer working in a paddy field"),
-    asset("/media/hero/corridor/corridor-3.jpg", "Close-up of paddy grains"),
-    asset("/media/products/zoomba/field.jpg", "ZOOMBA crop field"),
-    asset("/media/products/manani-666/field.jpg", "MANANI 666 crop field"),
-    asset("/media/products/bhoomi/field.jpg", "BHOOMI crop field"),
-    asset("/media/products/rudhraksha/field.jpg", "RUDHRAKSHA crop field"),
-    asset("/media/farmers/farmer-1.jpeg", "Farmer in a paddy field"),
-  ],
-
-  video: {
-    // Points at the file actually present in /public/media/videos.
-    storyLoop: "/media/videos/hero.mp4",
-  },
 
   products: {
     zoomba: {
@@ -97,20 +63,29 @@ export const media = {
       field: asset("/media/products/manani-666/field.jpg", "MANANI 666 field"),
       grain: asset("/media/products/manani-666/grain.jpg", "MANANI 666 grain close-up"),
     },
+    // Folder keeps the earlier spelling so existing files still resolve.
+    rudraksha: {
+      pack: asset("/media/products/rudhraksha/pack.png", "RUDRAKSHA seed pack"),
+      field: asset("/media/products/rudhraksha/field.jpg", "RUDRAKSHA field"),
+      grain: asset("/media/products/rudhraksha/grain.jpg", "RUDRAKSHA grain close-up"),
+    },
+    // No genuine CHOTA ZOOMBA files yet. Never borrow ZOOMBA's.
+    "chota-zoomba": {
+      pack: placeholder("/media/products/chota-zoomba/pack.png", "CHOTA ZOOMBA pack photo to be confirmed"),
+      field: placeholder("/media/products/chota-zoomba/field.jpg", "CHOTA ZOOMBA field photo to be confirmed"),
+      grain: placeholder("/media/products/chota-zoomba/grain.jpg", "CHOTA ZOOMBA grain close-up"),
+    },
     bhoomi: {
       pack: asset("/media/products/bhoomi/pack.png", "BHOOMI seed pack"),
       field: asset("/media/products/bhoomi/field.jpg", "BHOOMI field"),
       grain: placeholder("/media/ai/bhoomi-grain-closeup.jpg", "BHOOMI grain close-up"),
     },
-    rudhraksha: {
-      pack: asset("/media/products/rudhraksha/pack.png", "RUDHRAKSHA seed pack"),
-      field: asset("/media/products/rudhraksha/field.jpg", "RUDHRAKSHA field"),
-      grain: asset("/media/products/rudhraksha/grain.jpg", "RUDHRAKSHA grain close-up"),
-    },
-    maize: {
-      pack: asset("/media/products/maize/pack.png", "MAIZE seed pack — coming soon"),
+    agoda: {
+      // maize/pack.png is not confirmed as AGODA packaging, so it is not used.
+      pack: placeholder("/media/products/agoda/pack.png", "AGODA pack photo to be confirmed"),
+      // General maize field photograph, not claimed to be an AGODA crop.
       field: asset("/media/products/maize/field.jpg", "Maize field"),
-      grain: asset("/media/products/maize/grain.jpg", "Maize grain close-up"),
+      grain: placeholder("/media/products/agoda/grain.jpg", "Maize grain close-up"),
     },
   },
 };
