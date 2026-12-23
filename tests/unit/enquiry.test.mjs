@@ -63,7 +63,7 @@ test("the product field applies only to product and dealership enquiries", () =>
   assert.equal(showsProduct("general"), false);
   assert.equal(showsProduct("other"), false);
   assert.deepEqual(productOptions.map((p) => p.name), [
-    "ZOOMBA", "MANANI 666", "RUDRAKSHA", "CHOTA ZOOMBA", "BHOOMI", "AGODA – Maize Seeds",
+    "ZOOMBA", "MANANI-666", "MANANI RUDHRAKSHA", "Chota Zoomba", "BHOOMI", "AGODA – Hybrid Maize Seeds",
   ]);
 });
 
@@ -86,12 +86,12 @@ test("WhatsApp text omits product and email when they do not apply", () => {
 });
 
 test("email link goes to the company address with subject and CRLF body", () => {
-  const v = { ...valid, type: "dealership", product: "AGODA – Maize Seeds", message: "Line one\nLine two" };
+  const v = { ...valid, type: "dealership", product: "AGODA – Hybrid Maize Seeds", message: "Line one\nLine two" };
   const url = mailtoEnquiryUrl(v);
   assert.ok(url.startsWith("mailto:mananiseeds@gmail.com?subject="), url);
   const params = new URLSearchParams(url.split("?")[1]);
   assert.equal(params.get("subject"), buildEmailSubject(v));
-  assert.equal(params.get("subject"), "Dealership / distribution enquiry - AGODA – Maize Seeds - Ravi Kumar");
+  assert.equal(params.get("subject"), "Dealership / distribution enquiry - AGODA – Hybrid Maize Seeds - Ravi Kumar");
   assert.equal(params.get("body"), buildEmailBody(v).replace(/\n/g, "\r\n"));
 });
 
@@ -101,7 +101,7 @@ test("control characters never reach the outgoing text", () => {
 });
 
 test("Telugu mode: labels are translated, names and numbers are not touched", () => {
-  const v = { ...valid, type: "product", product: "AGODA – Maize Seeds" };
+  const v = { ...valid, type: "product", product: "AGODA – Hybrid Maize Seeds" };
   const text = buildWhatsAppText(v, tel);
   assert.match(text, /[\u0C00-\u0C7F]/);
   assert.match(text, /Ravi Kumar/);

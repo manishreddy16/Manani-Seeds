@@ -24,6 +24,8 @@ export interface Product {
   duration: string;
   yieldInfo: string;
   suitableConditions: string;
+  /** Printed package net weight, when the supplied packaging confirms it. */
+  netWeight?: string;
   /** Omitted until approved Telugu copy exists. */
   teluguContent?: {
     heading: string;
@@ -43,90 +45,71 @@ export const products: Product[] = [
     name: "ZOOMBA",
     slug: "zoomba",
     crop: "Paddy",
-    tagline: "Built for consistent field performance.",
-    shortDescription:
-      "A dependable paddy variety developed with a focus on field consistency.",
-    description:
-      "ZOOMBA is Manani Seeds' flagship paddy variety, developed to give farmers a dependable option across a range of field conditions. It is positioned as a consistent, trustworthy choice for farmers seeking predictable results season after season.",
-    features: [
-      "Consistent field performance",
-      "Suited to standard paddy cultivation practices",
-      "Backed by Manani Seeds quality checks",
-      "Positioned for farmers who value predictability",
-    ],
+    tagline: "",
+    shortDescription: "",
+    description: "",
+    features: [],
     duration: "Placeholder — to be confirmed",
     yieldInfo: "Placeholder — to be confirmed",
     suitableConditions: "Placeholder — to be confirmed",
     teluguContent: {
-      heading: "నమ్మకమైన దిగుబడి కోసం ZOOMBA",
-      body: "రైతుల అనుభవం ఆధారంగా రూపొందించిన ZOOMBA వరి రకం స్థిరమైన పనితీరు కోసం రూపొందించబడింది.",
+      heading: "ZOOMBA – వరి విత్తనాలు",
+      body: "ZOOMBA – వరి విత్తనాలు.",
     },
     images: media.products.zoomba,
     accent: "sky",
   },
   {
-    name: "MANANI 666",
+    name: "MANANI-666",
     slug: "manani-666",
     crop: "Paddy",
-    tagline: "A trusted name farmers know by number.",
-    shortDescription:
-      "One of Manani Seeds' established paddy varieties, trusted across growing regions.",
-    description:
-      "MANANI 666 carries the Manani name directly into its identity — a signal of the confidence the company places behind it. It is developed for farmers looking for an established, well-regarded paddy option.",
-    features: [
-      "Established variety within the Manani range",
-      "Developed for regional adaptability",
-      "Quality-checked before distribution",
-      "Supported by Manani's farmer-first approach",
-    ],
+    tagline: "",
+    shortDescription: "",
+    description: "",
+    features: [],
     duration: "Placeholder — to be confirmed",
     yieldInfo: "Placeholder — to be confirmed",
     suitableConditions: "Placeholder — to be confirmed",
     teluguContent: {
-      heading: "MANANI 666 – రైతుల నమ్మకం",
-      body: "MANANI 666 అనేక ప్రాంతాలలో రైతుల విశ్వాసాన్ని పొందిన వరి రకం.",
+      heading: "MANANI-666 – వరి విత్తనాలు",
+      body: "MANANI-666 – వరి విత్తనాలు.",
     },
     images: media.products["manani-666"],
     accent: "leaf",
   },
   {
-    name: "RUDRAKSHA",
+    name: "MANANI RUDHRAKSHA",
     slug: "rudraksha",
     crop: "Paddy",
-    tagline: "A name that carries strength and trust.",
-    shortDescription:
-      "A distinctively named variety in the Manani Seeds paddy lineup.",
-    description:
-      "RUDRAKSHA is part of Manani Seeds' current paddy lineup, offered to farmers as another dependable choice within the company's range of quality-checked seed varieties.",
-    features: [
-      "Part of Manani's quality-checked paddy range",
-      "Offered as a dependable seasonal choice",
-      "Developed with farmer feedback in mind",
-      "Backed by the Manani Seeds name",
-    ],
+    tagline: "",
+    shortDescription: "",
+    description: "",
+    features: [],
     duration: "Placeholder — to be confirmed",
     yieldInfo: "Placeholder — to be confirmed",
     suitableConditions: "Placeholder — to be confirmed",
     teluguContent: {
-      heading: "RUDRAKSHA – బలానికి మారుపేరు",
-      body: "RUDRAKSHA MANANI SEEDS శ్రేణిలో మరో నమ్మకమైన ఎంపిక.",
+      heading: "MANANI RUDHRAKSHA – వరి విత్తనాలు",
+      body: "MANANI RUDHRAKSHA – వరి విత్తనాలు.",
     },
     images: media.products.rudraksha,
     accent: "sky",
   },
   {
-    name: "CHOTA ZOOMBA",
+    name: "Chota Zoomba",
     slug: "chota-zoomba",
     crop: "Paddy",
-    tagline: "Part of the Manani Seeds range.",
-    shortDescription:
-      "CHOTA ZOOMBA is part of the Manani Seeds product range.",
-    description:
-      "CHOTA ZOOMBA is part of the Manani Seeds product range. Contact us on WhatsApp for current details.",
+    tagline: "",
+    shortDescription: "",
+    description: "",
     features: [],
     duration: "Placeholder — to be confirmed",
     yieldInfo: "Placeholder — to be confirmed",
     suitableConditions: "Placeholder — to be confirmed",
+    teluguContent: {
+      heading: "Chota Zoomba – వరి విత్తనాలు",
+      body: "Chota Zoomba – వరి విత్తనాలు.",
+    },
     images: media.products["chota-zoomba"],
     accent: "leaf",
   },
@@ -159,16 +142,19 @@ export const products: Product[] = [
     name: "AGODA",
     slug: "agoda",
     crop: "Maize",
-    subtitle: "Maize Seeds",
-    tagline: "Maize seeds from Manani Seeds.",
-    shortDescription:
-      "AGODA is Manani Seeds' maize seed product.",
-    description:
-      "AGODA is Manani Seeds' maize seed product. Contact us on WhatsApp for current details.",
+    subtitle: "Hybrid Maize Seeds",
+    netWeight: "4 kg",
+    tagline: "",
+    shortDescription: "",
+    description: "",
     features: [],
     duration: "Placeholder — to be confirmed",
     yieldInfo: "Placeholder — to be confirmed",
     suitableConditions: "Placeholder — to be confirmed",
+    teluguContent: {
+      heading: "AGODA – హైబ్రిడ్ మొక్కజొన్న విత్తనాలు",
+      body: "AGODA – హైబ్రిడ్ మొక్కజొన్న విత్తనాలు. నికర బరువు: 4 కిలోలు.",
+    },
     images: media.products["agoda"],
     accent: "lime",
   },

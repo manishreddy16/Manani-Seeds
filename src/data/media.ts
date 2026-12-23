@@ -54,24 +54,23 @@ export const media = {
 
   products: {
     zoomba: {
-      pack: asset("/media/products/zoomba/pack.png", "ZOOMBA seed pack"),
+      pack: asset("/media/products/zoomba/original-pack.png", "ZOOMBA paddy seeds package"),
       field: asset("/media/products/zoomba/field.jpg", "ZOOMBA field"),
       grain: asset("/media/products/zoomba/grain.jpg", "ZOOMBA grain close-up"),
     },
     "manani-666": {
-      pack: asset("/media/products/manani-666/pack.png", "MANANI 666 seed pack"),
+      pack: asset("/media/products/manani-666/original-pack.png", "MANANI-666 paddy seeds package"),
       field: asset("/media/products/manani-666/field.jpg", "MANANI 666 field"),
       grain: asset("/media/products/manani-666/grain.jpg", "MANANI 666 grain close-up"),
     },
     // Folder keeps the earlier spelling so existing files still resolve.
     rudraksha: {
-      pack: asset("/media/products/rudhraksha/pack.png", "RUDRAKSHA seed pack"),
+      pack: asset("/media/products/rudhraksha/original-pack.png", "MANANI RUDHRAKSHA paddy seeds package"),
       field: asset("/media/products/rudhraksha/field.jpg", "RUDRAKSHA field"),
       grain: asset("/media/products/rudhraksha/grain.jpg", "RUDRAKSHA grain close-up"),
     },
-    // No genuine CHOTA ZOOMBA files yet. Never borrow ZOOMBA's.
     "chota-zoomba": {
-      pack: placeholder("/media/products/chota-zoomba/pack.png", "CHOTA ZOOMBA pack photo to be confirmed"),
+      pack: asset("/media/products/chota-zoomba/original-pack.png", "Chota Zoomba paddy seeds package"),
       field: placeholder("/media/products/chota-zoomba/field.jpg", "CHOTA ZOOMBA field photo to be confirmed"),
       grain: placeholder("/media/products/chota-zoomba/grain.jpg", "CHOTA ZOOMBA grain close-up"),
     },
@@ -81,8 +80,7 @@ export const media = {
       grain: placeholder("/media/ai/bhoomi-grain-closeup.jpg", "BHOOMI grain close-up"),
     },
     agoda: {
-      // maize/pack.png is not confirmed as AGODA packaging, so it is not used.
-      pack: placeholder("/media/products/agoda/pack.png", "AGODA pack photo to be confirmed"),
+      pack: asset("/media/products/agoda/original-pack.png", "AGODA hybrid maize seeds package"),
       // General maize field photograph, not claimed to be an AGODA crop.
       field: asset("/media/products/maize/field.jpg", "Maize field"),
       grain: placeholder("/media/products/agoda/grain.jpg", "Maize grain close-up"),

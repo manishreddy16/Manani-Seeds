@@ -33,8 +33,8 @@ def check(cond, msg):
         fails.append(msg)
         print("FAIL:", msg)
 
-PRODUCTS = [("zoomba", "ZOOMBA"), ("manani-666", "MANANI 666"), ("rudraksha", "RUDRAKSHA"),
-            ("chota-zoomba", "CHOTA ZOOMBA"), ("bhoomi", "BHOOMI"), ("agoda", "AGODA")]
+PRODUCTS = [("zoomba", "ZOOMBA"), ("manani-666", "MANANI-666"), ("rudraksha", "MANANI RUDHRAKSHA"),
+            ("chota-zoomba", "Chota Zoomba"), ("bhoomi", "BHOOMI"), ("agoda", "AGODA")]
 
 def new_ctx(p, lang="en", width=1280, height=800, standins=True, reduced=False, base_script=True):
     b = p.chromium.launch()
@@ -109,14 +109,14 @@ def run():
             descs.append(m["desc"])
         check(len(set(descs)) == 6, "each product page has its own description")
         pg.goto(BASE + "/products/agoda"); pg.wait_for_timeout(400)
-        check("AGODA – Maize Seeds" in pg.title(), "AGODA title mentions Maize Seeds")
+        check("AGODA – Hybrid Maize Seeds" in pg.title(), "AGODA title mentions Hybrid Maize Seeds")
 
         # --------------------------------------------------------- routes/redirects
         def final(path):
             pg.goto(BASE + path); pg.wait_for_timeout(700)
             return pg.evaluate("location.pathname + location.hash")
         check(final("/products/ZOOMBA") == "/products/ZOOMBA" and pg.inner_text("h1").strip() == "ZOOMBA", "upper-case product address renders the product")
-        check(final("/products/Manani-666") == "/products/Manani-666" and pg.inner_text("h1").strip() == "MANANI 666", "mixed-case product address renders the product")
+        check(final("/products/Manani-666") == "/products/Manani-666" and pg.inner_text("h1").strip() == "MANANI-666", "mixed-case product address renders the product")
         check(final("/products/rudhraksha") == "/products/rudraksha", "legacy rudhraksha redirect")
         check(final("/products/maize") == "/products/agoda", "legacy maize redirect")
         check(final("/products/unknown-seed") == "/#products", "unknown product goes to catalogue")

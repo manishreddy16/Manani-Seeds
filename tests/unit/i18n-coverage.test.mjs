@@ -66,7 +66,7 @@ test("product copy that has Telugu support is complete; known gaps are listed ex
   const missing = [];
   for (const p of products) {
     for (const k of [p.tagline, p.shortDescription, p.description, ...p.features]) {
-      if (!(k in te)) missing.push(`${p.name}: ${k}`);
+      if (k && !(k in te)) missing.push(`${p.name}: ${k}`);
     }
   }
   assert.deepEqual(missing, []);

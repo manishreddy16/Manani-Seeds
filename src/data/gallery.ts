@@ -17,7 +17,14 @@
 // ---------------------------------------------------------------------------
 import { media, type MediaAsset } from "@/data/media";
 
-export type PlateId = "farmer-field" | "farmer-portrait" | "seed-pack";
+export type PlateId =
+  | "farmer-field"
+  | "farmer-portrait"
+  | "seed-pack"
+  | "seed-pack-manani-666"
+  | "seed-pack-rudhraksha"
+  | "seed-pack-chota-zoomba"
+  | "seed-pack-agoda";
 
 export interface GalleryPlate {
   id: PlateId;
@@ -43,8 +50,6 @@ const withAlt = (asset: MediaAsset, alt: string): MediaAsset => ({
   alt,
 });
 
-const zoomba = media.products.zoomba;
-
 const all: GalleryPlate[] = [
   {
     id: "farmer-field",
@@ -68,14 +73,58 @@ const all: GalleryPlate[] = [
   },
   {
     id: "seed-pack",
-    asset: withAlt(zoomba.pack, "ZOOMBA seed pack"),
+    asset: withAlt(media.products.zoomba.pack, "ZOOMBA paddy seeds package"),
     chapter: 3,
     number: "03",
     caption: "ZOOMBA",
-    detail: "The ZOOMBA seed pack.",
+    detail: "Paddy Seeds",
     fit: "contain",
     fallbackRatio: "4 / 5",
     link: { to: "/products/zoomba", label: "View ZOOMBA" },
+  },
+  {
+    id: "seed-pack-manani-666",
+    asset: withAlt(media.products["manani-666"].pack, "MANANI-666 paddy seeds package"),
+    chapter: 3,
+    number: "04",
+    caption: "MANANI-666",
+    detail: "Paddy Seeds",
+    fit: "contain",
+    fallbackRatio: "4 / 5",
+    link: { to: "/products/manani-666", label: "View MANANI-666" },
+  },
+  {
+    id: "seed-pack-rudhraksha",
+    asset: withAlt(media.products.rudraksha.pack, "MANANI RUDHRAKSHA paddy seeds package"),
+    chapter: 3,
+    number: "05",
+    caption: "MANANI RUDHRAKSHA",
+    detail: "Paddy Seeds",
+    fit: "contain",
+    fallbackRatio: "4 / 5",
+    link: { to: "/products/rudraksha", label: "View MANANI RUDHRAKSHA" },
+  },
+  {
+    id: "seed-pack-chota-zoomba",
+    asset: withAlt(media.products["chota-zoomba"].pack, "Chota Zoomba paddy seeds package"),
+    chapter: 3,
+    number: "06",
+    caption: "Chota Zoomba",
+    detail: "Paddy Seeds",
+    fit: "contain",
+    fallbackRatio: "4 / 5",
+    link: { to: "/products/chota-zoomba", label: "View Chota Zoomba" },
+  },
+  {
+    id: "seed-pack-agoda",
+    asset: withAlt(media.products.agoda.pack, "AGODA hybrid maize seeds package"),
+    chapter: 3,
+    number: "07",
+    caption: "AGODA",
+    detail: "Hybrid Maize Seeds · Net Wt. 4 kg",
+    fit: "contain",
+    fallbackRatio: "4 / 5",
+    link: { to: "/products/agoda", label: "View AGODA" },
   },
 ];
 

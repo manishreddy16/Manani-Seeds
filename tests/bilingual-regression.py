@@ -4,7 +4,7 @@ BASE="http://localhost:4173"
 import os
 WIDTHS=[int(x) for x in os.environ.get("W","360,390,430,768,1024,1280,1440,1920").split(",")]
 HEIGHT={320:640,360:740,390:844,430:932,768:1024,1024:768,1280:800,1440:900,1920:1080}
-PRODUCTS=[("zoomba","ZOOMBA"),("manani-666","MANANI 666"),("rudraksha","RUDRAKSHA"),("chota-zoomba","CHOTA ZOOMBA"),("bhoomi","BHOOMI"),("agoda","AGODA")]
+PRODUCTS=[("zoomba","ZOOMBA"),("manani-666","MANANI-666"),("rudraksha","MANANI RUDHRAKSHA"),("chota-zoomba","Chota Zoomba"),("bhoomi","BHOOMI"),("agoda","AGODA")]
 def png(w=40,h=40,rgb=(120,170,120)):
     raw=b''.join(b'\x00'+bytes(rgb)*w for _ in range(h))
     def ch(t,d):
@@ -166,11 +166,11 @@ def run(lang,w,pw):
         h1=pg.locator("h1").first.inner_text()
         check(name.split(" – ")[0] in h1,f"{tag} {slug} h1 '{h1}'")
         ov=pg.evaluate(OVERFLOW_JS); check(not ov,f"{tag} {slug} layout {ov[:3]}")
-        t=pg.title(); check(name in t.upper() or "AGODA" in t,f"{tag} {slug} title {t}")
+        t=pg.title(); check(name.upper() in t.upper() or "AGODA" in t,f"{tag} {slug} title {t}")
         broken=pg.evaluate("[...document.images].filter(i=>i.complete&&i.naturalWidth===0).map(i=>i.src)")
         check(not broken,f"{tag} {slug} broken images {broken[:2]}")
         if lang=="te":
-            txt=pg.inner_text("main"); stripped=re.sub(r"MANANI|Manani|SEEDS|ZOOMBA|RUDRAKSHA|CHOTA|BHOOMI|AGODA|WhatsApp|\d+","",txt)
+            txt=pg.inner_text("main"); stripped=re.sub(r"MANANI|Manani|SEEDS|ZOOMBA|RUDRAKSHA|RUDHRAKSHA|CHOTA|Chota|Zoomba|BHOOMI|AGODA|WhatsApp|kg|\d+","",txt)
             check(not re.search(r"[A-Za-z]{2,}",stripped),f"{tag} {slug} latin text: {re.findall(r'[A-Za-z]{2,}[A-Za-z ]*',stripped)[:5]}")
         check(pg.locator('a[href^="https://wa.me"]').count()>=1,f"{tag} {slug} wa cta")
     # 404 + old redirects

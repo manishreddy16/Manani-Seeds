@@ -107,9 +107,11 @@ export function ProductCard({
               </span>
             </div>
 
-            <p className="mt-2 text-xs sm:text-sm text-ink-600 leading-relaxed">
-              {t(product.shortDescription)}
-            </p>
+            {product.shortDescription && (
+              <p className="mt-2 text-xs sm:text-sm text-ink-600 leading-relaxed">
+                {t(product.shortDescription)}
+              </p>
+            )}
           </div>
         </motion.div>
       </Link>

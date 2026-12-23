@@ -19,13 +19,30 @@ function walk(dir) {
 test("official catalogue: exactly six products, in the official order", () => {
   assert.deepEqual(
     products.map((p) => p.name),
-    ["ZOOMBA", "MANANI 666", "RUDRAKSHA", "CHOTA ZOOMBA", "BHOOMI", "AGODA"],
+    ["ZOOMBA", "MANANI-666", "MANANI RUDHRAKSHA", "Chota Zoomba", "BHOOMI", "AGODA"],
   );
 });
 
-test("AGODA is presented as Maize Seeds; the others carry no subtitle", () => {
-  assert.equal(productFullName(getProductBySlug("agoda")), "AGODA – Maize Seeds");
+test("AGODA is presented as Hybrid Maize Seeds; the others carry no subtitle", () => {
+  assert.equal(productFullName(getProductBySlug("agoda")), "AGODA – Hybrid Maize Seeds");
   for (const p of products.filter((x) => x.name !== "AGODA")) assert.equal(p.subtitle, undefined);
+});
+
+test("PDF-confirmed package images and AGODA net weight are wired to the matching products", () => {
+  const expected = [
+    ["zoomba", "public/media/products/zoomba/original-pack.png"],
+    ["manani-666", "public/media/products/manani-666/original-pack.png"],
+    ["rudraksha", "public/media/products/rudhraksha/original-pack.png"],
+    ["chota-zoomba", "public/media/products/chota-zoomba/original-pack.png"],
+    ["agoda", "public/media/products/agoda/original-pack.png"],
+  ];
+  for (const [slug, relativePath] of expected) {
+    const product = getProductBySlug(slug);
+    assert.equal(product.images.pack.real, true, `${slug} package is marked as real`);
+    assert.equal(product.images.pack.src, `/${relativePath.replaceAll("\\", "/").replace(/^public\//, "")}`);
+    assert.ok(readFileSync(path.join(root, relativePath)).length > 500_000, `${slug} original image retained`);
+  }
+  assert.equal(getProductBySlug("agoda").netWeight, "4 kg");
 });
 
 test("product routes: unique slugs, lookups work, legacy addresses point at real products", () => {

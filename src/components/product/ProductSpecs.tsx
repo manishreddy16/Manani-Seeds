@@ -1,5 +1,5 @@
 import { useT } from "@/i18n";
-import { BarChart3, CloudSun, Clock, Wheat, type LucideIcon } from "lucide-react";
+import { BarChart3, CloudSun, Clock, Scale, Wheat, type LucideIcon } from "lucide-react";
 import type { Product } from "@/data/products";
 import { getProductSpecRows } from "@/lib/productSpecs";
 import { whatsappLink } from "@/lib/whatsapp";
@@ -44,6 +44,12 @@ export function ProductSpecs({ product }: { product: Product }) {
             <span className="inline-flex rounded-lg border border-dashed border-earth-400 bg-earth-50 px-3 py-1.5 text-sm text-ink-700">{t("To be confirmed")}</span>
           )}
         </SpecRow>
+
+        {product.netWeight && (
+          <SpecRow icon={Scale} label={t("Net weight")}>
+            <span className="font-medium text-ink-900">{product.netWeight}</span>
+          </SpecRow>
+        )}
 
         {rows.map((row) => {
           const Icon = icons[row.key];

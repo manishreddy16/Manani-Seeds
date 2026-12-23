@@ -24,9 +24,11 @@ export function ProductDetailPage() {
   usePageMeta({
     title: product ? `${displayName} — Manani Seeds` : "Manani Seeds",
     description: product
-      ? product.shortDescription.includes(product.name)
-        ? t(product.shortDescription)
-        : `${displayName}: ${t(product.shortDescription)}`
+      ? product.shortDescription
+        ? product.shortDescription.includes(product.name)
+          ? t(product.shortDescription)
+          : `${displayName}: ${t(product.shortDescription)}`
+        : `${displayName}: ${t(productCropLabel(product))}`
       : t(siteConfig.description),
     path: product ? `/products/${product.slug}` : "/",
   });
@@ -109,13 +111,17 @@ export function ProductDetailPage() {
             <h1 className="mt-5 break-words font-display text-4xl font-semibold leading-[1.05] tracking-tight text-ink-900 sm:text-5xl xl:text-6xl">
               {product.name}
             </h1>
-            <p className="mt-4 font-display text-xl leading-snug text-ink-700 sm:text-2xl">
-              {t(product.tagline)}
-            </p>
-            <span className="brand-rule mt-6" aria-hidden="true" />
-            <p className="mt-6 max-w-prose text-base leading-[1.8] text-ink-700 sm:text-lg">
-              {t(product.description)}
-            </p>
+            {product.tagline && (
+              <p className="mt-4 font-display text-xl leading-snug text-ink-700 sm:text-2xl">
+                {t(product.tagline)}
+              </p>
+            )}
+            {(product.tagline || product.description) && <span className="brand-rule mt-6" aria-hidden="true" />}
+            {product.description && (
+              <p className="mt-6 max-w-prose text-base leading-[1.8] text-ink-700 sm:text-lg">
+                {t(product.description)}
+              </p>
+            )}
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a

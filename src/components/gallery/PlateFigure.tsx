@@ -71,7 +71,7 @@ export function PlateFigure({ plate, onOpen, frame, className }: PlateFigureProp
       </button>
 
       <figcaption className="px-2 pb-2 pt-4 sm:px-3">
-        <span className="block font-display text-xl leading-snug text-ink-900">{t(plate.caption)}</span>
+        <span className="block break-words font-display text-base leading-snug text-ink-900 sm:text-xl">{t(plate.caption)}</span>
         <span className="mt-1 block text-sm leading-relaxed text-ink-600">{t(plate.detail)}</span>
         {plate.link ? (
           <Link to={plate.link.to} className="mt-2 inline-block text-sm font-semibold text-ink-900 underline decoration-lime-500 decoration-2 underline-offset-4">
