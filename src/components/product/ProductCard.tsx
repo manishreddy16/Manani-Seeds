@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { productCropLabel, type Product } from "@/data/products";
+import { media } from "@/data/media";
 import { MediaFrame } from "@/components/ui/MediaFrame";
 import { cn } from "@/lib/cn";
 
@@ -24,6 +25,7 @@ export function ProductCard({
   const { t } = useT();
   const ref = useRef<HTMLDivElement>(null);
   const [glow, setGlow] = useState({ x: 50, y: 50 });
+  const background = product.crop === "Maize" ? product.images.field : media.products.zoomba.field;
 
   const handleMouseMove: React.MouseEventHandler<HTMLDivElement> = (e) => {
     const rect = ref.current?.getBoundingClientRect();
@@ -69,7 +71,10 @@ export function ProductCard({
           {/* Media stage: a plain tinted backdrop, so the pack is the only
               picture. 4:5 keeps all cards matched; object-contain never crops. */}
           <div className="relative p-1 sm:p-3">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-gradient-to-b from-sky-50 to-lime-50">
+            <div
+              className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-cover bg-center"
+              style={{ backgroundImage: `url("${background.src}")` }}
+            >
               <div className="absolute inset-x-0 bottom-[1%] top-[1%] sm:inset-x-[6%] sm:bottom-[3%] sm:top-[4%] z-10 transition-transform duration-500 group-hover:-translate-y-1">
                 <MediaFrame
                   asset={product.images.pack}

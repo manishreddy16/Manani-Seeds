@@ -6,6 +6,7 @@ import { Link, useParams, Navigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, ChevronRight, LayoutGrid, Sprout } from "lucide-react";
 import { getProductBySlug, legacySlugs, productCropLabel, productFullName, products } from "@/data/products";
+import { media } from "@/data/media";
 import { MediaFrame } from "@/components/ui/MediaFrame";
 import { ProductSpecs } from "@/components/product/ProductSpecs";
 import { ProductSwitcher } from "@/components/product/ProductSwitcher";
@@ -44,10 +45,7 @@ export function ProductDetailPage() {
   if (!product) return <Navigate to="/#products" replace />;
 
   const others = products.filter((p) => p.slug !== product.slug);
-  // Supporting photos appear only when a genuine asset is mapped.
-  const { field, grain } = product.images;
-  const photos = [field, grain].filter((asset) => asset.real);
-
+  const background = product.crop === "Maize" ? product.images.field : media.products.zoomba.field;
   return (
     <main id="main-content" tabIndex={-1} className="pt-20 pb-20 outline-none lg:pt-28">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -85,7 +83,10 @@ export function ProductDetailPage() {
             transition={{ duration: 0.7 }}
             className="pack-column mx-auto w-full max-w-xl lg:max-w-none"
           >
-            <div className="pack-stage rounded-3xl bg-gradient-to-b from-sky-50 to-lime-50 p-2 sm:p-4">
+            <div
+              className="pack-stage relative overflow-hidden rounded-3xl bg-cover bg-center p-2 sm:p-4"
+              style={{ backgroundImage: `url("${background.src}")` }}
+            >
               <MediaFrame
                 asset={product.images.pack}
                 tone={product.accent}
@@ -93,7 +94,7 @@ export function ProductDetailPage() {
                 fit="contain"
                 priority
                 label={t("Pack photo to be confirmed")}
-                className="h-full w-full drop-shadow-[0_18px_24px_rgb(22_36_31/0.22)]"
+                className="relative h-full w-full drop-shadow-[0_18px_24px_rgb(22_36_31/0.22)]"
               />
             </div>
           </motion.div>
@@ -189,21 +190,6 @@ export function ProductDetailPage() {
             )}
           </motion.div>
         </div>
-
-        {photos.length > 0 && (
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 sm:gap-6">
-            {photos.map((asset) => (
-              <div key={asset.src} className="relative">
-                <MediaFrame asset={asset} tone={product.accent} className="aspect-[3/2] h-auto w-full shadow-soft" />
-                {asset === grain && (
-                  <span className="absolute left-4 top-4 inline-flex items-center rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-ink-700">
-                    {t("Grain")}
-                  </span>
-                )}
-              </div>
-            ))}
-          </div>
-        )}
 
         <section aria-labelledby="related-heading" className="mt-20 border-t border-ink-900/10 pt-14 sm:mt-24">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">

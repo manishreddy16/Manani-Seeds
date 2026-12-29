@@ -7,7 +7,7 @@ import { whatsappLink } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { CopyButton } from "@/components/contact/CopyButton";
 import { EnquiryForm } from "@/components/contact/EnquiryForm";
-import { FurrowLines, PaddySprig } from "@/components/gallery/Ornaments";
+import { FurrowLines } from "@/components/gallery/Ornaments";
 import { reveal } from "@/lib/motion";
 import { cn } from "@/lib/cn";
 
@@ -48,8 +48,6 @@ export function Contact() {
           >
             <div className="pointer-events-none absolute -left-16 -top-16 h-64 w-64 rounded-full bg-lime-300/25 blur-3xl" />
             <div className="pointer-events-none absolute -bottom-20 -right-16 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
-            <PaddySprig className="pointer-events-none absolute -bottom-3 right-24 hidden h-52 w-auto opacity-25 [filter:brightness(0)_invert(1)] lg:block" />
-
             <div className="relative">
               <span className="eyebrow bg-ink-900/30 text-white">{t("Contact")}</span>
               <h2 id="contact-title" className="section-title mt-5 text-white">

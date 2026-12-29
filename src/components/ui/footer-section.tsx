@@ -128,7 +128,7 @@ function FooterWordmark() {
   return (
     <div
       aria-hidden="true"
-      className="footer-wordmark pointer-events-none relative select-none px-4 pb-3 sm:px-6 md:pb-5 lg:px-8"
+      className="footer-wordmark pointer-events-none relative hidden select-none px-4 pb-3 sm:px-6 md:pb-5 lg:block lg:px-8"
     >
       <svg
         viewBox="0 0 1000 176"

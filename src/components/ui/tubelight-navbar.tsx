@@ -317,6 +317,8 @@ export function TubelightNavbar() {
         </div>
       </div>
 
+      <LanguageSwitcher className="fixed right-14 top-3 z-[60] inline-flex border-white/70 bg-white/90 shadow-[0_8px_24px_-10px_rgba(22,36,31,0.4)] backdrop-blur-lg md:hidden" />
+
       {mobileOpen && (
         <motion.div
           id="mobile-nav"
@@ -325,7 +327,6 @@ export function TubelightNavbar() {
           className="lg:hidden mx-4 mt-2 rounded-3xl border border-white/30 bg-white/80 backdrop-blur-xl shadow-soft overflow-hidden"
         >
           <nav className="flex flex-col p-2">
-            <LanguageSwitcher className="mx-2 mb-1 inline-flex self-start md:hidden" />
             {navLinks.map((link) => {
               const isActive = isLinkActive(link.href);
 
