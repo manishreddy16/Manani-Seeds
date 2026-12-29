@@ -60,7 +60,7 @@ export const products: Product[] = [
     accent: "sky",
   },
   {
-    name: "MANANI-666",
+    name: "MANANI 666",
     slug: "manani-666",
     crop: "Paddy",
     tagline: "",
@@ -71,14 +71,14 @@ export const products: Product[] = [
     yieldInfo: "Placeholder — to be confirmed",
     suitableConditions: "Placeholder — to be confirmed",
     teluguContent: {
-      heading: "MANANI-666 – వరి విత్తనాలు",
-      body: "MANANI-666 – వరి విత్తనాలు.",
+      heading: "MANANI 666 – వరి విత్తనాలు",
+      body: "MANANI 666 – వరి విత్తనాలు.",
     },
     images: media.products["manani-666"],
     accent: "leaf",
   },
   {
-    name: "MANANI RUDHRAKSHA",
+    name: "RUDRAKSHA",
     slug: "rudraksha",
     crop: "Paddy",
     tagline: "",
@@ -89,14 +89,14 @@ export const products: Product[] = [
     yieldInfo: "Placeholder — to be confirmed",
     suitableConditions: "Placeholder — to be confirmed",
     teluguContent: {
-      heading: "MANANI RUDHRAKSHA – వరి విత్తనాలు",
-      body: "MANANI RUDHRAKSHA – వరి విత్తనాలు.",
+      heading: "RUDRAKSHA – వరి విత్తనాలు",
+      body: "RUDRAKSHA – వరి విత్తనాలు.",
     },
     images: media.products.rudraksha,
     accent: "sky",
   },
   {
-    name: "Chota Zoomba",
+    name: "CHOTA ZOOMBA",
     slug: "chota-zoomba",
     crop: "Paddy",
     tagline: "",
@@ -107,36 +107,11 @@ export const products: Product[] = [
     yieldInfo: "Placeholder — to be confirmed",
     suitableConditions: "Placeholder — to be confirmed",
     teluguContent: {
-      heading: "Chota Zoomba – వరి విత్తనాలు",
-      body: "Chota Zoomba – వరి విత్తనాలు.",
+      heading: "CHOTA ZOOMBA – వరి విత్తనాలు",
+      body: "CHOTA ZOOMBA – వరి విత్తనాలు.",
     },
     images: media.products["chota-zoomba"],
     accent: "leaf",
-  },
-  {
-    name: "BHOOMI",
-    slug: "bhoomi",
-    crop: "Paddy",
-    tagline: "Named for the land it grows from.",
-    shortDescription:
-      "A variety named after the earth itself — developed with soil-first thinking.",
-    description:
-      "BHOOMI — meaning 'earth' — reflects Manani Seeds' commitment to varieties developed with the land in mind. It is offered to farmers as part of Manani's broader paddy portfolio.",
-    features: [
-      "Developed with soil-conscious agronomy in mind",
-      "Part of Manani's core paddy portfolio",
-      "Processed under Manani's quality standards",
-      "Positioned for everyday farming needs",
-    ],
-    duration: "Placeholder — to be confirmed",
-    yieldInfo: "Placeholder — to be confirmed",
-    suitableConditions: "Placeholder — to be confirmed",
-    teluguContent: {
-      heading: "BHOOMI – మట్టికి తగిన విత్తనం",
-      body: "BHOOMI పేరుకు తగినట్టుగా, ఈ రకం మట్టిని దృష్టిలో ఉంచుకుని రూపొందించబడింది.",
-    },
-    images: media.products.bhoomi,
-    accent: "earth",
   },
   {
     name: "AGODA",

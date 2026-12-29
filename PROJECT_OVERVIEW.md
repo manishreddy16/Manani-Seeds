@@ -26,7 +26,7 @@ Theme tokens live in `src/index.css` under Tailwind v4 `@theme`: sky blue, lime,
 
 ## Statistics and products
 
-`src/data/site.ts` contains the displayed impact statistics: 50,000+ Farmers Served; 12,500+ Acres Cultivated; 98% Germination Confidence; 6+ Years of Experience. Keep the exact values, suffixes, labels and icons unchanged unless separately verified. The product catalogue order is ZOOMBA, MANANI 666, RUDRAKSHA, CHOTA ZOOMBA, BHOOMI, AGODA. Product records and unconfirmed specification placeholders are in `src/data/products.ts`; product-to-asset paths are composed through `src/data/media.ts`.
+`src/data/site.ts` contains the displayed impact statistics: 50,000+ Farmers Served; 12,500+ Acres Cultivated; 98% Germination Confidence; 6+ Years of Experience. Keep the exact values, suffixes, labels and icons unchanged unless separately verified. The product catalogue order is ZOOMBA, MANANI 666, RUDRAKSHA, CHOTA ZOOMBA, AGODA. Product records and unconfirmed specification placeholders are in `src/data/products.ts`; product-to-asset paths are composed through `src/data/media.ts`.
 
 ## Story and 3D (resolved in Milestone 01)
 
@@ -46,7 +46,7 @@ Runtime dependencies (all in active use): `react`, `react-dom`, `react-router-do
 
 ## Product imagery rules (Milestone 03)
 
-Packs render with `fit="contain"` everywhere (cards, detail page, related tiles). The detail page shows a grain panel only when `images.grain.real` is true; BHOOMI (no asset) and MAIZE (held back pending owner confirmation) show none. See `CHECKPOINT.md` for the asset mapping and the duplicate-file warning.
+Packs render with `fit="contain"` everywhere (cards, detail page, related tiles). The detail page shows a grain panel only when `images.grain.real` is true; MAIZE (held back pending owner confirmation) shows none. See `CHECKPOINT.md` for the asset mapping and the duplicate-file warning.
 
 ## Homepage system (Milestone 04)
 

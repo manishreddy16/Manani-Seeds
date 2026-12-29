@@ -29,7 +29,7 @@ test("Telugu dictionary: every value is non-empty and contains Telugu script", (
 
 test("Telugu dictionary: brand and product names are kept in English letters", () => {
   const joined = Object.values(te).join("\n");
-  for (const name of ["ZOOMBA", "MANANI", "RUDRAKSHA", "BHOOMI", "AGODA"]) {
+  for (const name of ["ZOOMBA", "MANANI", "RUDRAKSHA", "CHOTA ZOOMBA", "AGODA"]) {
     // A name that appears in an English key must also appear in Latin letters in its translation.
     for (const [en, tel] of Object.entries(te)) {
       if (en.includes(name)) assert.ok(tel.includes(name), `${name} missing from translation of: ${en}`);

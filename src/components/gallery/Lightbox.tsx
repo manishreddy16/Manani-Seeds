@@ -231,6 +231,7 @@ export function Lightbox({
                     onError={() => setFailed((f) => ({ ...f, [current.id]: true }))}
                     className={cn(
                       "max-h-full max-w-full select-none object-contain",
+                      current.asset.scale === 0.75 && "scale-75",
                       current.fit === "contain"
                         ? "h-full w-auto p-4 drop-shadow-[0_24px_30px_rgba(22,36,31,0.25)] sm:p-8"
                         : "rounded-xl shadow-[0_30px_70px_-30px_rgba(22,36,31,0.55)] sm:rounded-2xl",

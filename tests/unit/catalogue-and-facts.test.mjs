@@ -16,10 +16,10 @@ function walk(dir) {
   });
 }
 
-test("official catalogue: exactly six products, in the official order", () => {
+test("official catalogue: exactly five products, in the requested order", () => {
   assert.deepEqual(
     products.map((p) => p.name),
-    ["ZOOMBA", "MANANI-666", "MANANI RUDHRAKSHA", "Chota Zoomba", "BHOOMI", "AGODA"],
+    ["ZOOMBA", "MANANI 666", "RUDRAKSHA", "CHOTA ZOOMBA", "AGODA"],
   );
 });
 
@@ -30,27 +30,29 @@ test("AGODA is presented as Hybrid Maize Seeds; the others carry no subtitle", (
 
 test("PDF-confirmed package images and AGODA net weight are wired to the matching products", () => {
   const expected = [
-    ["zoomba", "public/media/products/zoomba/original-pack.png"],
-    ["manani-666", "public/media/products/manani-666/original-pack.png"],
-    ["rudraksha", "public/media/products/rudhraksha/original-pack.png"],
-    ["chota-zoomba", "public/media/products/chota-zoomba/original-pack.png"],
-    ["agoda", "public/media/products/agoda/original-pack.png"],
+    ["zoomba", "public/media/products/zoomba/zoomba-sticker.png"],
+    ["manani-666", "public/media/products/manani-666/manani-666-sticker.png"],
+    ["rudraksha", "public/media/products/rudraksha/rudraksha-sticker.png"],
+    ["chota-zoomba", "public/media/products/chota-zoomba/chota-zoomba-sticker.png"],
+    ["agoda", "public/media/products/agoda/agoda-sticker.png"],
   ];
   for (const [slug, relativePath] of expected) {
     const product = getProductBySlug(slug);
     assert.equal(product.images.pack.real, true, `${slug} package is marked as real`);
     assert.equal(product.images.pack.src, `/${relativePath.replaceAll("\\", "/").replace(/^public\//, "")}`);
-    assert.ok(readFileSync(path.join(root, relativePath)).length > 500_000, `${slug} original image retained`);
+    assert.ok(readFileSync(path.join(root, relativePath)).length > 150_000, `${slug} original image retained`);
   }
   assert.equal(getProductBySlug("agoda").netWeight, "4 kg");
+  assert.equal(getProductBySlug("agoda").images.pack.scale, 0.75);
 });
 
 test("product routes: unique slugs, lookups work, legacy addresses point at real products", () => {
   const slugs = products.map((p) => p.slug);
-  assert.deepEqual(slugs, ["zoomba", "manani-666", "rudraksha", "chota-zoomba", "bhoomi", "agoda"]);
+  assert.deepEqual(slugs, ["zoomba", "manani-666", "rudraksha", "chota-zoomba", "agoda"]);
   assert.equal(new Set(slugs).size, slugs.length);
   for (const s of slugs) assert.ok(getProductBySlug(s), s);
   assert.equal(getProductBySlug("nope"), undefined);
+  assert.equal(getProductBySlug("bhoomi"), undefined);
   for (const [oldSlug, target] of Object.entries(legacySlugs)) {
     assert.ok(getProductBySlug(target), `${oldSlug} -> ${target}`);
     assert.equal(getProductBySlug(oldSlug), undefined, "legacy slug must not be a product itself");

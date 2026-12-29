@@ -58,6 +58,7 @@ export function PlateFigure({ plate, onOpen, frame, className }: PlateFigureProp
             onError={() => setFailed(true)}
             className={cn(
               "absolute inset-0 h-full w-full select-none transition-transform duration-[1200ms] ease-out group-hover:scale-[1.035]",
+              plate.asset.scale === 0.75 && "scale-75 group-hover:scale-75",
               contain ? "object-contain p-[5%]" : "object-cover",
             )}
           />

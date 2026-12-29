@@ -58,6 +58,7 @@ export function MediaFrame({
         className={cn(
           rounded,
           fit === "contain" ? "object-contain" : "object-cover",
+          asset.scale === 0.75 && "scale-75",
           className,
         )}
       />

@@ -73,7 +73,7 @@ docs/          CHECKPOINT-10-and-earlier.md (full earlier history)
 ## Routes
 
 - `/` — full one-page experience (Hero → Stats → About → Products → Why Us → Gallery → Contact)
-- `/products/:slug` — dedicated detail page per product (zoomba, manani-666, rudraksha, chota-zoomba, bhoomi, agoda; old /products/rudhraksha and /products/maize redirect)
+- `/products/:slug` — dedicated detail page per product (zoomba, manani-666, rudraksha, chota-zoomba, agoda; old /products/rudhraksha and /products/maize redirect)
 
 ## Notes
 

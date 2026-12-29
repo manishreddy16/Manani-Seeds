@@ -11,7 +11,7 @@ import { Contact } from "@/components/sections/Contact";
 
 // English originals double as translation keys (see src/i18n/te.ts).
 const HOME_DESCRIPTION =
-  "Manani Seeds develops and delivers high-performing agricultural seeds for Indian farmers — bred for resilience, yield and trust. Explore ZOOMBA, MANANI-666, MANANI RUDHRAKSHA, Chota Zoomba, BHOOMI and AGODA.";
+  "Manani Seeds develops and delivers high-performing agricultural seeds for Indian farmers — bred for resilience, yield and trust. Explore ZOOMBA, MANANI 666, RUDRAKSHA, CHOTA ZOOMBA and AGODA.";
 const HOME_SOCIAL_DESCRIPTION =
   "Premium agricultural seeds bred for Indian farmers. Quality, performance and trust in every seed.";
 

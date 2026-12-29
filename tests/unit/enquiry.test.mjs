@@ -63,7 +63,7 @@ test("the product field applies only to product and dealership enquiries", () =>
   assert.equal(showsProduct("general"), false);
   assert.equal(showsProduct("other"), false);
   assert.deepEqual(productOptions.map((p) => p.name), [
-    "ZOOMBA", "MANANI-666", "MANANI RUDHRAKSHA", "Chota Zoomba", "BHOOMI", "AGODA – Hybrid Maize Seeds",
+    "ZOOMBA", "MANANI 666", "RUDRAKSHA", "CHOTA ZOOMBA", "AGODA – Hybrid Maize Seeds",
   ]);
 });
 

@@ -13,6 +13,8 @@ export interface MediaAsset {
   src: string;
   alt: string;
   real: boolean;
+  /** Visible scale used for a source sticker intentionally made smaller. */
+  scale?: number;
 }
 
 const asset = (src: string, alt: string): MediaAsset => ({
@@ -54,33 +56,27 @@ export const media = {
 
   products: {
     zoomba: {
-      pack: asset("/media/products/zoomba/original-pack.png", "ZOOMBA paddy seeds package"),
+      pack: asset("/media/products/zoomba/zoomba-sticker.png", "ZOOMBA product sticker"),
       field: asset("/media/products/zoomba/field.jpg", "ZOOMBA field"),
       grain: asset("/media/products/zoomba/grain.jpg", "ZOOMBA grain close-up"),
     },
     "manani-666": {
-      pack: asset("/media/products/manani-666/original-pack.png", "MANANI-666 paddy seeds package"),
+      pack: asset("/media/products/manani-666/manani-666-sticker.png", "MANANI 666 product sticker"),
       field: asset("/media/products/manani-666/field.jpg", "MANANI 666 field"),
       grain: asset("/media/products/manani-666/grain.jpg", "MANANI 666 grain close-up"),
     },
-    // Folder keeps the earlier spelling so existing files still resolve.
     rudraksha: {
-      pack: asset("/media/products/rudhraksha/original-pack.png", "MANANI RUDHRAKSHA paddy seeds package"),
+      pack: asset("/media/products/rudraksha/rudraksha-sticker.png", "RUDRAKSHA product sticker"),
       field: asset("/media/products/rudhraksha/field.jpg", "RUDRAKSHA field"),
       grain: asset("/media/products/rudhraksha/grain.jpg", "RUDRAKSHA grain close-up"),
     },
     "chota-zoomba": {
-      pack: asset("/media/products/chota-zoomba/original-pack.png", "Chota Zoomba paddy seeds package"),
+      pack: asset("/media/products/chota-zoomba/chota-zoomba-sticker.png", "CHOTA ZOOMBA product sticker"),
       field: placeholder("/media/products/chota-zoomba/field.jpg", "CHOTA ZOOMBA field photo to be confirmed"),
       grain: placeholder("/media/products/chota-zoomba/grain.jpg", "CHOTA ZOOMBA grain close-up"),
     },
-    bhoomi: {
-      pack: asset("/media/products/bhoomi/pack.png", "BHOOMI seed pack"),
-      field: asset("/media/products/bhoomi/field.jpg", "BHOOMI field"),
-      grain: placeholder("/media/ai/bhoomi-grain-closeup.jpg", "BHOOMI grain close-up"),
-    },
     agoda: {
-      pack: asset("/media/products/agoda/original-pack.png", "AGODA hybrid maize seeds package"),
+      pack: { ...asset("/media/products/agoda/agoda-sticker.png", "AGODA product sticker"), scale: 0.75 },
       // General maize field photograph, not claimed to be an AGODA crop.
       field: asset("/media/products/maize/field.jpg", "Maize field"),
       grain: placeholder("/media/products/agoda/grain.jpg", "Maize grain close-up"),

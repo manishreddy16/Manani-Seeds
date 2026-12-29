@@ -30,7 +30,7 @@
 - Not tested on physical devices or Safari; fallback fonts in the test browser. Older end-to-end scripts not run.
 
 ## Open items before launch
-- MANANI 666, RUDRAKSHA and BHOOMI pack files show the ZOOMBA bag; CHOTA ZOOMBA and AGODA have none.
+- Final transparent sticker PNGs are wired to ZOOMBA, MANANI 666, RUDRAKSHA, CHOTA ZOOMBA and AGODA; Agoda is displayed at 75% scale.
 - Pack files are only 289x371px.
 - Homepage corridor images show a "Vecteezy" watermark.
 - Gallery photos show identifiable people; confirm you have their permission.

@@ -21,8 +21,6 @@ Inventory of the original `public/` directory, generated from the files present 
 | `public/media/hero/corridor/corridor-6.jpg` | `.jpg` | 65,281 bytes | Hero corridor / gallery image |
 | `public/media/hero/corridor/README.md` | `.md` | 599 bytes | Media guidance/documentation |
 | `public/media/logo/manani-seeds-logo.png` | `.png` | 55,248 bytes | Company logo / branding |
-| `public/media/products/bhoomi/field.jpg` | `.jpg` | 639,710 bytes | Product asset: products |
-| `public/media/products/bhoomi/pack.png` | `.png` | 153,718 bytes | Product asset: products |
 | `public/media/products/maize/field.jpg` | `.jpg` | 324,542 bytes | Product asset: products |
 | `public/media/products/maize/grain.jpg` | `.jpg` | 647,800 bytes | Product asset: products |
 | `public/media/products/maize/pack.png` | `.png` | 153,718 bytes | Product asset: products |
@@ -42,24 +40,24 @@ Inventory of the original `public/` directory, generated from the files present 
 
 | Product | Present assets |
 |---|---|
-| zoomba | `public/media/products/zoomba/field.jpg`, `public/media/products/zoomba/grain.jpg`, `public/media/products/zoomba/pack.png` |
-| manani-666 | `public/media/products/manani-666/field.jpg`, `public/media/products/manani-666/grain.jpg`, `public/media/products/manani-666/pack.png` |
-| bhoomi | `public/media/products/bhoomi/field.jpg`, `public/media/products/bhoomi/pack.png` |
-| rudhraksha | `public/media/products/rudhraksha/field.jpg`, `public/media/products/rudhraksha/grain.jpg`, `public/media/products/rudhraksha/pack.png` |
-| maize | `public/media/products/maize/field.jpg`, `public/media/products/maize/grain.jpg`, `public/media/products/maize/pack.png` |
+| ZOOMBA | `public/media/products/zoomba/zoomba-sticker.png`, `public/media/products/zoomba/field.jpg`, `public/media/products/zoomba/grain.jpg` |
+| MANANI 666 | `public/media/products/manani-666/manani-666-sticker.png`, `public/media/products/manani-666/field.jpg`, `public/media/products/manani-666/grain.jpg` |
+| RUDRAKSHA | `public/media/products/rudraksha/rudraksha-sticker.png`, `public/media/products/rudhraksha/field.jpg`, `public/media/products/rudhraksha/grain.jpg` |
+| CHOTA ZOOMBA | `public/media/products/chota-zoomba/chota-zoomba-sticker.png` |
+| AGODA | `public/media/products/agoda/agoda-sticker.png`, `public/media/products/maize/field.jpg` |
 
 ## Branding, farmers, gallery, and media
 
 - Company logo: `public/media/logo/manani-seeds-logo.png`. Site icon assets: `public/favicon.svg` and `public/icons.svg`.
 - Farmer photographs: `public/media/farmers/`. The source references `farmer-1.jpeg` in the gallery and the Hero section directly references `farmer-couple.png`; `farmer-2.jpeg` is configured in `src/data/media.ts`.
 - Hero corridor images: `public/media/hero/corridor/`; source also reuses corridor and product field images in the gallery (`src/data/media.ts`, `src/components/sections/Gallery.tsx`).
-- Product photography and pack images are grouped by product under `public/media/products/<slug>/` and are genuine product assets; preserve them.
+- Product sticker PNGs are grouped by product under `public/media/products/<slug>/` and are genuine product assets; original field/grain photography remains available where present.
 - Video: `public/media/videos/hero.mp4` (41,061,781 bytes); path mapped as `media.video.storyLoop` in `src/data/media.ts`. Large media is omitted from the ZIP.
 - Font files: none found under `public/`; the site imports Fraunces, Inter, and Noto Sans Telugu from Google Fonts in `src/index.css`.
 
 ## Source references and ZIP exclusions
 
-Every existing public file path and size appears in the table above. The actual files in `public/` are all referenced by the site map and/or public browser entry points except the video (configured as `storyLoop`, no active source component consumes that map entry) and `farmer-2.jpeg` (configured in the media map but no current component directly selects its array entry). These are candidate unused references only; they are not deletion recommendations. Placeholder URLs under `/media/ai/` are declared with `real: false` in `src/data/media.ts`, and corresponding files are absent from `public/`.
+This inventory originated at project handoff and may not list the newer sticker PNGs. Placeholder URLs under `/media/ai/` are declared with `real: false` in `src/data/media.ts`, and corresponding files are absent from `public/`.
 
 The ZIP retains `public/` directory structure and includes `favicon.svg`, `icons.svg`, `media/README.md`, and `media/hero/corridor/README.md`. It excludes all raster images and the MP4 binary to keep the handoff small. The complete original `public/` folder remains in the project untouched.
 
