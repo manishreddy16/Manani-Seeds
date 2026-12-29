@@ -68,14 +68,24 @@ export function ImageCorridor({ assets = media.hero.corridor }: ImageCorridorPro
 
     const render = (timestamp: number) => {
       if (!startedAt) startedAt = timestamp;
-      const progress = prefersReducedMotion
+      const elapsed = prefersReducedMotion
         ? 0.5
-        : ((timestamp - startedAt) % trackDuration) / trackDuration;
+        : (timestamp - startedAt) / trackDuration;
+      const progress = elapsed % 1;
 
       panelRefs.current.forEach((panel, index) => {
         if (!panel) return;
         const direction: -1 | 1 = index < trackPanels ? -1 : 1;
         const trackIndex = index % trackPanels;
+        const cycle = Math.floor(elapsed + trackIndex / trackPanels);
+        const startIndex = direction === -1 ? 0 : trackPanels;
+        const assetIndex = (startIndex + trackIndex + cycle * trackPanels) % assets.length;
+        const image = panel.querySelector<HTMLImageElement>("img");
+        if (image && Number(image.dataset.assetIndex) !== assetIndex) {
+          image.src = assets[assetIndex].src;
+          image.style.objectPosition = assets[assetIndex].objectPosition ?? "center";
+          image.dataset.assetIndex = String(assetIndex);
+        }
         const depth = (progress + trackIndex / trackPanels) % 1;
         setPanelPosition(panel, direction, depth);
       });
@@ -109,7 +119,7 @@ export function ImageCorridor({ assets = media.hero.corridor }: ImageCorridorPro
       observer.disconnect();
       document.removeEventListener("visibilitychange", sync);
     };
-  }, []);
+  }, [assets]);
 
   return (
     <div ref={rootRef} className="image-corridor" aria-hidden="true">
@@ -117,7 +127,9 @@ export function ImageCorridor({ assets = media.hero.corridor }: ImageCorridorPro
       <div className="image-corridor__track">
         {[-1, 1].flatMap((direction) =>
           Array.from({ length: trackPanels }, (_, index) => {
-            const asset = assets[index % assets.length];
+            const directionStart = direction === -1 ? 0 : trackPanels;
+            const assetIndex = (directionStart + index) % assets.length;
+            const asset = assets[assetIndex];
 
             return (
               <div
@@ -129,8 +141,10 @@ export function ImageCorridor({ assets = media.hero.corridor }: ImageCorridorPro
               >
                 <img
                   src={asset.src}
+                  data-asset-index={assetIndex}
                   alt=""
                   className="h-full w-full rounded-[1.25rem] object-cover"
+                  style={{ objectPosition: asset.objectPosition ?? "center" }}
                   loading="eager"
                   onError={(event) => {
                     const panel = event.currentTarget.parentElement;

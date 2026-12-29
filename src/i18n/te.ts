@@ -171,6 +171,8 @@ export const te: Record<string, string> = {
   "Built for Indian Farms": "భారతీయ పొలాల కోసం",
   "Strong Crop Potential": "మంచి పంట సామర్థ్యం",
   "Farmer-Focused Innovation": "రైతు కేంద్రిత ఆవిష్కరణ",
+  "Rooted in Agriculture": "వ్యవసాయమే మా పునాది",
+  "Growing with Farmers": "రైతులతోనే మా ఎదుగుదల",
   "Manani Seeds features": "MANANI SEEDS ప్రత్యేకతలు",
   "Farmers Served": "సేవలందుకున్న రైతులు",
   "Acres Cultivated": "సాగైన ఎకరాలు",

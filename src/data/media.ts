@@ -15,12 +15,15 @@ export interface MediaAsset {
   real: boolean;
   /** Visible scale used for a source sticker intentionally made smaller. */
   scale?: number;
+  /** Object-position override for portrait images in the moving hero corridor. */
+  objectPosition?: string;
 }
 
-const asset = (src: string, alt: string): MediaAsset => ({
+const asset = (src: string, alt: string, objectPosition?: string): MediaAsset => ({
   src,
   alt,
   real: true,
+  ...(objectPosition ? { objectPosition } : {}),
 });
 
 // Use for any slot whose file has not been dropped into /public/media yet.
@@ -46,6 +49,12 @@ export const media = {
       asset("/media/hero/corridor/corridor-4.jpg", "Rows of young crops"),
       asset("/media/hero/corridor/corridor-5.jpg", "Agricultural landscape at golden hour"),
       asset("/media/hero/corridor/corridor-6.jpg", "Seed and crop close-up"),
+      asset("/media/hero/corridor/corridor-7-farmer-with-paddy.png", "Farmer holding harvested paddy stalks", "center 20%"),
+      asset("/media/hero/corridor/corridor-8-farmer-in-paddy-field.png", "Farmer standing in a paddy field", "center 42%"),
+      asset("/media/hero/corridor/corridor-9-zoomba-farmer.png", "Farmer holding a ZOOMBA paddy seeds bag", "center top"),
+      asset("/media/hero/corridor/corridor-10-zoomba-farmer.png", "Farmer holding a ZOOMBA seed package in a field", "center top"),
+      asset("/media/hero/corridor/corridor-11-farmer-portrait.png", "Farmer standing in a paddy field", "center 15%"),
+      asset("/media/hero/corridor/corridor-12-paddy-panicles.png", "Close-up of ripe paddy panicles", "center 50%"),
     ],
   },
 

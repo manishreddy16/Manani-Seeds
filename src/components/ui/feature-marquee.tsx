@@ -2,8 +2,10 @@ import { useT } from "@/i18n";
 import {
   BadgeCheck,
   Lightbulb,
+  Sprout,
   TrendingUp,
   Wheat,
+  Handshake,
   type LucideIcon,
 } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -13,6 +15,8 @@ const features: Array<{ label: string; icon: LucideIcon }> = [
   { label: "Built for Indian Farms", icon: Wheat },
   { label: "Strong Crop Potential", icon: TrendingUp },
   { label: "Farmer-Focused Innovation", icon: Lightbulb },
+  { label: "Rooted in Agriculture", icon: Sprout },
+  { label: "Growing with Farmers", icon: Handshake },
 ];
 
 // How many copies of the feature list make up one half of the loop. One copy is
