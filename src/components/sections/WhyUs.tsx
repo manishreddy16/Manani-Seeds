@@ -50,10 +50,6 @@ export function WhyUs() {
             {...reveal(0.05)}
             className="relative mx-auto w-full max-w-md lg:order-2 lg:col-span-5 lg:max-w-none lg:self-start"
           >
-            <div
-              aria-hidden="true"
-              className="absolute -bottom-3 -right-3 hidden h-full w-full rounded-[2rem] bg-gradient-to-br from-sky-100/80 to-lime-200/60 sm:block lg:-bottom-5 lg:-right-5"
-            />
             <MediaFrame
               asset={media.farmers[1]}
               tone="sky"

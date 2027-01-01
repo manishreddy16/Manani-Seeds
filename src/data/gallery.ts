@@ -1,46 +1,21 @@
-// ---------------------------------------------------------------------------
-// GALLERY CURATION (Milestone 07)
-//
-// The gallery shows only genuine photographs that already exist in /public.
-// Paths come from `media.ts` (the single source of truth); this file only
-// decides which images are featured, in what order, and how they are captioned.
-// Captions describe what the existing alt text already says; nothing here
-// invents an event, place, person, testimonial or achievement.
-//
-// Deliberately NOT used (see CHECKPOINT.md):
-// - hero/corridor-*.jpg: six files of identical byte size, documented as demo
-//   illustrations; they would read as repeats.
-// - the other three paddy field/grain/pack copies: identical byte sizes to the
-//   ones featured, so only one of each is shown.
-// - farmer-couple.png: a hero cut-out ("sticker"), not a gallery photograph.
-// - hero.mp4: 41 MB and its content is unknown.
-// ---------------------------------------------------------------------------
 import { media, type MediaAsset } from "@/data/media";
 
 export type PlateId =
   | "farmer-field"
+  | "farmer-harvest"
+  | "farmer-in-paddy"
   | "farmer-portrait"
-  | "seed-pack"
-  | "seed-pack-manani-666"
-  | "seed-pack-rudhraksha"
-  | "seed-pack-chota-zoomba"
-  | "seed-pack-agoda";
+  | "farmer-couple"
+  | "paddy-panicles";
 
 export interface GalleryPlate {
   id: PlateId;
   asset: MediaAsset;
-  /** Chapter the photograph belongs to (1 fields, 2 farmers, 3 grain & seed). */
-  chapter: 1 | 2 | 3;
-  /** "01"… shown in captions and the viewer. */
+  chapter: 2;
   number: string;
   caption: string;
   detail: string;
-  /**
-   * `natural` photographs render at their own proportions (never cropped).
-   * `contain` is for the transparent pack cut-out, shown whole on a panel.
-   */
   fit: "natural" | "contain";
-  /** Placeholder ratio used only until the photo has loaded. */
   fallbackRatio: string;
   link?: { to: string; label: string };
 }
@@ -50,10 +25,10 @@ const withAlt = (asset: MediaAsset, alt: string): MediaAsset => ({
   alt,
 });
 
-const all: GalleryPlate[] = [
+export const galleryPlates: GalleryPlate[] = [
   {
     id: "farmer-field",
-    asset: withAlt(media.farmers[0], "Three men examining a paddy crop"),
+    asset: withAlt(media.farmers[0], "Farmers examining a paddy crop"),
     chapter: 2,
     number: "01",
     caption: "In the paddy",
@@ -62,76 +37,57 @@ const all: GalleryPlate[] = [
     fallbackRatio: "4 / 3",
   },
   {
-    id: "farmer-portrait",
-    asset: withAlt(media.farmers[1], "A man holding a ZOOMBA seed bag beside a motorbike"),
+    id: "farmer-harvest",
+    asset: withAlt(media.hero.corridor[6], "Farmer holding harvested paddy stalks"),
     chapter: 2,
     number: "02",
-    caption: "With ZOOMBA",
-    detail: "A ZOOMBA seed bag, ready to travel.",
+    caption: "The harvest",
+    detail: "Ripe paddy gathered from the field.",
     fit: "natural",
-    fallbackRatio: "27 / 34",
+    fallbackRatio: "4 / 5",
   },
   {
-    id: "seed-pack",
-    asset: withAlt(media.products.zoomba.pack, "ZOOMBA product sticker"),
-    chapter: 3,
+    id: "farmer-in-paddy",
+    asset: withAlt(media.hero.corridor[7], "Farmer standing in a green paddy field"),
+    chapter: 2,
     number: "03",
-    caption: "ZOOMBA",
-    detail: "Paddy Seeds",
-    fit: "contain",
+    caption: "Among the crops",
+    detail: "A farmer surrounded by the paddy crop.",
+    fit: "natural",
     fallbackRatio: "4 / 5",
-    link: { to: "/products/zoomba", label: "View ZOOMBA" },
   },
   {
-    id: "seed-pack-manani-666",
-    asset: withAlt(media.products["manani-666"].pack, "MANANI 666 product sticker"),
-    chapter: 3,
+    id: "farmer-portrait",
+    asset: withAlt(media.hero.corridor[10], "Portrait of a farmer in a field"),
+    chapter: 2,
     number: "04",
-    caption: "MANANI 666",
-    detail: "Paddy Seeds",
-    fit: "contain",
+    caption: "The people behind the harvest",
+    detail: "A portrait from the field.",
+    fit: "natural",
     fallbackRatio: "4 / 5",
-    link: { to: "/products/manani-666", label: "View MANANI 666" },
   },
   {
-    id: "seed-pack-rudhraksha",
-    asset: withAlt(media.products.rudraksha.pack, "RUDRAKSHA product sticker"),
-    chapter: 3,
+    id: "farmer-couple",
+    asset: withAlt(media.farmers[2], "Farmer couple holding harvested paddy"),
+    chapter: 2,
     number: "05",
-    caption: "RUDRAKSHA",
-    detail: "Paddy Seeds",
+    caption: "A shared harvest",
+    detail: "A farmer and his family with the paddy harvest.",
     fit: "contain",
     fallbackRatio: "4 / 5",
-    link: { to: "/products/rudraksha", label: "View RUDRAKSHA" },
   },
   {
-    id: "seed-pack-chota-zoomba",
-    asset: withAlt(media.products["chota-zoomba"].pack, "CHOTA ZOOMBA product sticker"),
-    chapter: 3,
+    id: "paddy-panicles",
+    asset: withAlt(media.hero.corridor[11], "Close-up of ripe paddy panicles"),
+    chapter: 2,
     number: "06",
-    caption: "CHOTA ZOOMBA",
-    detail: "Paddy Seeds",
-    fit: "contain",
+    caption: "Ready for harvest",
+    detail: "Paddy panicles ripening in the field.",
+    fit: "natural",
     fallbackRatio: "4 / 5",
-    link: { to: "/products/chota-zoomba", label: "View CHOTA ZOOMBA" },
-  },
-  {
-    id: "seed-pack-agoda",
-    asset: withAlt(media.products.agoda.pack, "AGODA product sticker"),
-    chapter: 3,
-    number: "07",
-    caption: "AGODA",
-    detail: "Hybrid Maize Seeds · Net Wt. 4 kg",
-    fit: "contain",
-    fallbackRatio: "4 / 5",
-    link: { to: "/products/agoda", label: "View AGODA" },
   },
 ];
 
-/** Only photographs flagged as real are ever shown. */
-export const galleryPlates: GalleryPlate[] = all.filter((p) => p.asset.real);
-
 export const galleryChapters = [
   { n: 2, numeral: "I", title: "The farmers" },
-  { n: 3, numeral: "II", title: "The seed pack" },
 ] as const;

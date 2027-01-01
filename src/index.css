@@ -64,6 +64,26 @@
   text-shadow: 0 1px 0 rgb(255 255 255 / 0.85), 0 2px 1px rgb(22 36 31 / 0.22), 0 3px 6px rgb(22 36 31 / 0.3);
 }
 
+.product-tilt-stage {
+  perspective: 1000px;
+}
+
+.product-tilt-surface {
+  transform: rotateX(0deg) rotateY(0deg);
+  transform-style: preserve-3d;
+  transition:
+    transform 280ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    filter 280ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-tilt-surface {
+    transition: none;
+    will-change: auto;
+  }
+}
+
 @keyframes float {
   0%, 100% { transform: translateY(0px) rotate(0deg); }
   50% { transform: translateY(-14px) rotate(2deg); }
@@ -149,9 +169,8 @@
 .hero-grid {
   position: absolute;
   inset: 0;
-  /* Same layer as the image corridor and later in the DOM, so the corridor's
-     cream wash no longer paints over the lines. */
-  z-index: 2;
+  /* Keep the grid on the background layer, behind the moving photo panels. */
+  z-index: 1;
   pointer-events: none;
   --hero-grid-cell: 2.75rem;
   /* leaf-700 */

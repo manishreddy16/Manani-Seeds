@@ -61,6 +61,7 @@ export const media = {
   farmers: [
     jpegAsset("farmer-1", "Farmer in a paddy field"),
     jpegAsset("farmer-2", "Farmer inspecting crop"),
+    asset("/media/farmers/farmer-couple.png", "Farmer couple holding harvested paddy"),
   ],
 
   products: {
