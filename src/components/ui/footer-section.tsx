@@ -20,10 +20,17 @@ export function FooterSection() {
       <div className="relative mx-auto max-w-7xl px-6 pt-10 pb-5 sm:px-8 md:pt-12 md:pb-6 lg:px-8">
         <div className="grid grid-cols-2 gap-x-6 gap-y-7 md:gap-10 lg:grid-cols-4">
           <div className="col-span-2 lg:col-span-1">
-            <Link to="/#home" className="flex items-center gap-2.5">
-              <MediaFrame asset={media.logo} tone="sky" rounded="rounded-xl" className="h-9 w-9 md:h-10 md:w-10" />
-              <span className="font-display text-lg font-semibold text-ink-900 md:text-xl">
-                Manani Seeds
+            <Link to="/#home" className="flex items-center gap-3">
+              <MediaFrame
+                asset={media.logo}
+                tone="sky"
+                rounded="rounded-none"
+                fit="contain"
+                className="h-12 w-12 shrink-0 md:h-14 md:w-14"
+              />
+              <span className="brand-wordmark font-brand text-[1.1rem] font-extrabold tracking-[0.025em] [-webkit-text-stroke:0.45px_currentColor] md:text-[1.35rem]">
+                <span className="text-sky-500">Manani</span>{" "}
+                <span className="text-lime-600">Seeds</span>
               </span>
             </Link>
             <p className="mt-2 max-w-xs text-sm text-ink-600 md:mt-4">

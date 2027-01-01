@@ -237,7 +237,7 @@ export function TubelightNavbar() {
               className="h-11 w-11 md:h-14 md:w-14"
             />
 
-            <span className="font-sans text-[1.1rem] font-bold tracking-normal drop-shadow-sm md:text-[1.35rem]">
+            <span className="brand-wordmark font-brand text-[1.1rem] font-extrabold tracking-[0.025em] [-webkit-text-stroke:0.45px_currentColor] md:text-[1.35rem]">
               <span className="text-sky-500">Manani</span>{" "}
               <span className="text-lime-600">Seeds</span>
             </span>

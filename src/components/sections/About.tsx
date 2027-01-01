@@ -16,10 +16,6 @@ export function About() {
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
         {/* Photograph (genuine farmer photo) */}
         <motion.div {...reveal()} className="relative mx-auto w-full max-w-xl lg:col-span-6 lg:max-w-none">
-          <div
-            aria-hidden="true"
-            className="absolute -left-3 -top-3 hidden h-full w-full rounded-[2rem] bg-gradient-to-br from-lime-200/70 to-sky-100/70 sm:block lg:-left-5 lg:-top-5"
-          />
           <MediaFrame
             asset={media.farmers[0]}
             tone="leaf"
